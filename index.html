@@ -3,66 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اختبار تفاعلي: مبادئ المالية العامة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --navy: #0A192F;
-      --royal: #1E3A8A;
-      --royal-light: #2563EB;
-      --cert-blue: #8DAAC8;
-      --cert-accent: #5D82A8;
-      --cert-dark: #2C3E50;
-      --white: #FFFFFF;
-      --bg: #F1F5F9;
-      --card-border: #E2E8F0;
-      --text-main: #0F172A;
-      --text-muted: #475569;
-      --success: #10B981;
-      --success-bg: #ECFDF5;
-      --danger: #EF4444;
-      --danger-bg: #FEF2F2;
-      --warning: #D97706;
-      --warning-bg: #FFFBEB;
-      --shadow: 0 10px 25px -5px rgba(10, 25, 47, 0.08), 0 8px 10px -6px rgba(10, 25, 47, 0.04);
-      --radius: 16px;
-      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  <title>مبادئ المالية العامة - اختبار تفاعلي</title>
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- html2canvas for PNG Certificate Download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0f172a',
+            royal: '#1e3a8a',
+            certBlue: '#8DAAC8',
+            certAccent: '#5D82A8',
+            certDark: '#2C3E50',
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+          }
+        }
+      }
     }
-
+  </script>
+  <style>
     * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
       font-family: 'Cairo', sans-serif;
+      box-sizing: border-box;
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.6;
+      background-color: #f1f5f9;
       background-image:
-        radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.07) 0px, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(10, 25, 47, 0.06) 0px, transparent 50%);
-    }
-
-    .container {
-      width: 100%;
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 20px 16px 40px;
-      flex: 1;
+        radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(15, 23, 42, 0.06) 0px, transparent 50%);
+      min-height: 100vh;
     }
 
     .screen {
       display: none;
       animation: fadeSlideUp 0.35s ease forwards;
     }
-
     .screen.active {
       display: block;
     }
@@ -73,1349 +59,649 @@
     }
 
     @keyframes popIn {
-      0% { transform: scale(0.96); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
     }
 
-    /* ===== HERO / HOME SCREEN ===== */
-    .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 100%);
-      color: var(--white);
-      border-radius: 24px;
-      padding: 34px 24px;
-      text-align: center;
-      box-shadow: 0 20px 35px -10px rgba(10, 25, 47, 0.35);
-      margin-bottom: 20px;
-      position: relative;
-      overflow: hidden;
+    .pop-in {
+      animation: popIn 0.25s ease forwards;
     }
 
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: -40%;
-      left: -15%;
-      width: 280px;
-      height: 280px;
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 50%;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      bottom: -45%;
-      right: -10%;
-      width: 240px;
-      height: 240px;
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 50%;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: var(--white);
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.75rem, 4vw, 2.4rem);
-      font-weight: 800;
-      margin-bottom: 6px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero p {
-      font-size: 1.02rem;
-      color: rgba(255, 255, 255, 0.88);
-      position: relative;
-      z-index: 1;
-    }
-
-    .total-attempts-bar {
-      margin-top: 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(16, 185, 129, 0.2);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      color: #D1FAE5;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Student Name Input & Settings */
-    .student-box, .settings-bar {
-      background: var(--white);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .student-box label {
-      font-weight: 800;
-      color: var(--navy);
-      font-size: 1rem;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .student-box label span {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .student-input {
-      flex: 1;
-      min-width: 220px;
-      padding: 11px 16px;
-      border-radius: 12px;
-      border: 2px solid var(--card-border);
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--navy);
-      transition: var(--transition);
-      background: #F8FAFC;
-    }
-
-    .student-input:focus {
-      outline: none;
-      border-color: var(--royal);
-      background: var(--white);
-      box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.1);
-    }
-
-    .settings-label strong {
-      display: block;
-      font-size: 0.98rem;
-      color: var(--navy);
-    }
-
-    .settings-label span {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    .toggle-group {
-      display: flex;
-      background: var(--bg);
-      padding: 4px;
-      border-radius: 12px;
-      gap: 4px;
-    }
-
-    .toggle-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      padding: 8px 14px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .toggle-btn.active {
-      background: var(--royal);
-      color: var(--white);
-      box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
-    }
-
-    /* Cards Grid */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
-      margin-top: 8px;
-    }
-
-    .mode-card {
-      background: var(--white);
-      border: 2px solid var(--card-border);
-      border-radius: 20px;
-      padding: 24px 20px;
-      text-align: center;
-      cursor: pointer;
-      transition: var(--transition);
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .mode-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--royal);
-      box-shadow: 0 18px 30px -10px rgba(30, 58, 138, 0.18);
-    }
-
-    .mode-icon {
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
-      background: rgba(30, 58, 138, 0.08);
-      color: var(--royal);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.6rem;
-      font-weight: 800;
-      transition: var(--transition);
-    }
-
-    .mode-card:hover .mode-icon {
-      background: var(--royal);
-      color: var(--white);
-      transform: scale(1.06);
-    }
-
-    .mode-card h3 {
-      font-size: 1.25rem;
-      color: var(--navy);
-      font-weight: 800;
-    }
-
-    .mode-meta-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .mode-count {
-      display: inline-block;
-      background: var(--bg);
-      color: var(--royal);
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 3px 11px;
-      border-radius: 999px;
-    }
-
-    .mode-attempt {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.1);
-      color: #047857;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 3px 11px;
-      border-radius: 999px;
-    }
-
-    .mode-desc {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .cert-rule {
-      font-size: 0.8rem;
-      color: #B45309;
-      background: var(--warning-bg);
-      border: 1px solid rgba(217, 119, 6, 0.25);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-weight: 700;
-    }
-
-    .mode-cta {
-      margin-top: auto;
-      width: 100%;
-      padding: 10px;
-      border-radius: 12px;
-      background: var(--navy);
-      color: var(--white);
-      font-weight: 700;
-      font-size: 0.95rem;
-      transition: var(--transition);
-    }
-
-    .mode-card:hover .mode-cta {
-      background: var(--royal);
-    }
-
-    /* ===== QUIZ SCREEN (SINGLE QUESTION VIEW) ===== */
-    .quiz-topbar {
-      background: var(--white);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
-      position: sticky;
-      top: 10px;
-      z-index: 20;
-    }
-
-    .btn-ghost {
-      background: var(--bg);
-      color: var(--navy);
-      border: 1px solid var(--card-border);
-      padding: 7px 13px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: var(--transition);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-ghost:hover { background: #E2E8F0; }
-
-    .btn-danger-outline {
-      background: var(--danger-bg);
-      color: #B91C1C;
-      border: 1px solid rgba(239, 68, 68, 0.3);
-      padding: 7px 13px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .btn-danger-outline:hover {
-      background: var(--danger);
-      color: var(--white);
-    }
-
-    .quiz-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .pill {
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .pill-navy {
-      background: rgba(10, 25, 47, 0.08);
-      color: var(--navy);
-    }
-
-    .pill-timer {
-      background: rgba(30, 58, 138, 0.1);
-      color: var(--royal);
-      border: 1px solid rgba(30, 58, 138, 0.25);
-      font-variant-numeric: tabular-nums;
-      direction: ltr;
-    }
-
-    .progress-wrap {
-      width: 100%;
-      height: 10px;
-      background: #E2E8F0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 18px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--royal), var(--royal-light));
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
-    .question-card {
-      background: var(--white);
-      border: 1px solid var(--card-border);
-      border-radius: 22px;
-      padding: 30px 24px;
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
-      animation: popIn 0.28s ease;
-    }
-
-    .q-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      gap: 8px;
-    }
-
-    .q-number {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--royal);
-      background: rgba(30, 58, 138, 0.08);
-      padding: 4px 14px;
-      border-radius: 999px;
-    }
-
-    .q-section-tag {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .q-text {
-      font-size: clamp(1.18rem, 2.5vw, 1.42rem);
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 24px;
-      line-height: 1.7;
-    }
-
-    .options-list {
-      display: grid;
-      gap: 12px;
-    }
-
-    .option-btn {
-      width: 100%;
-      text-align: right;
-      padding: 15px 18px;
-      border-radius: 14px;
-      border: 2px solid var(--card-border);
-      background: var(--white);
-      color: var(--text-main);
-      font-size: 1.03rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: var(--transition);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .option-btn:hover:not(:disabled) {
-      border-color: var(--royal);
-      background: rgba(30, 58, 138, 0.03);
-      transform: translateX(-3px);
-    }
-
-    .option-btn.selected {
-      border-color: var(--royal);
-      background: rgba(30, 58, 138, 0.08);
-      color: var(--navy);
-    }
-
-    .option-btn.correct {
-      border-color: var(--success);
-      background: var(--success-bg);
-      color: #065F46;
-      font-weight: 700;
-    }
-
-    .option-btn.wrong {
-      border-color: var(--danger);
-      background: var(--danger-bg);
-      color: #991B1B;
-      font-weight: 700;
-    }
-
-    .option-btn:disabled { cursor: default; }
-
-    .feedback-box {
-      margin-top: 18px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.96rem;
-      display: none;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .feedback-box.show { display: flex; }
-    .feedback-box.correct { background: var(--success-bg); color: #065F46; border: 1px solid rgba(16, 185, 129, 0.35); }
-    .feedback-box.wrong { background: var(--danger-bg); color: #991B1B; border: 1px solid rgba(239, 68, 68, 0.35); }
-
-    .quiz-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary, .btn-secondary, .btn-success, .btn-gold {
-      border: none;
-      padding: 12px 22px;
-      border-radius: 12px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: var(--transition);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn-primary {
-      background: var(--royal);
-      color: var(--white);
-      box-shadow: 0 6px 14px rgba(30, 58, 138, 0.22);
-    }
-    .btn-primary:hover:not(:disabled) { background: var(--navy); transform: translateY(-2px); }
-
-    .btn-secondary {
-      background: var(--white);
-      color: var(--navy);
-      border: 1px solid var(--card-border);
-    }
-    .btn-secondary:hover:not(:disabled) { background: #E2E8F0; }
-
-    .btn-success {
-      background: var(--success);
-      color: var(--white);
-      box-shadow: 0 6px 14px rgba(16, 185, 129, 0.25);
-    }
-    .btn-success:hover { background: #059669; transform: translateY(-2px); }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
-      color: var(--white);
-      box-shadow: 0 8px 20px rgba(184, 134, 11, 0.35);
-    }
-    .btn-gold:hover { transform: translateY(-2px); filter: brightness(1.06); }
-
-    button:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; }
-
-    /* ===== RESULTS SCREEN ===== */
-    .result-hero {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 100%);
-      color: var(--white);
-      border-radius: 24px;
-      padding: 34px 22px;
-      text-align: center;
-      box-shadow: 0 20px 35px -10px rgba(10, 25, 47, 0.3);
-      margin-bottom: 20px;
-    }
-
-    .score-ring {
-      width: 144px;
-      height: 144px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.12);
-      border: 6px solid rgba(255, 255, 255, 0.28);
-      margin: 0 auto 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      animation: popIn 0.45s ease;
-    }
-
-    .score-ring strong { font-size: 2rem; font-weight: 800; line-height: 1.1; }
-    .score-ring span { font-size: 0.92rem; opacity: 0.92; font-weight: 700; }
-
-    .result-grade { font-size: 1.65rem; font-weight: 800; margin-bottom: 6px; }
-
-    .result-stats {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 18px;
-    }
-
-    .stat-chip {
-      background: rgba(255, 255, 255, 0.14);
-      padding: 8px 15px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .cert-status-banner {
-      border-radius: 16px;
-      padding: 16px 20px;
-      text-align: center;
-      margin-bottom: 20px;
-      font-weight: 700;
-      box-shadow: var(--shadow);
-    }
-
-    .cert-status-banner.earned {
-      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
-      border: 2px solid #F59E0B;
-      color: #92400E;
-    }
-
-    .cert-status-banner.not-earned {
-      background: var(--white);
-      border: 1.5px solid var(--card-border);
-      color: var(--text-muted);
-    }
-
-    .result-actions {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-
-    /* ===== CERTIFICATE SECTION (EXACT DESIGN MATCH) ===== */
-    .cert-wrapper {
-      display: none;
-      margin-bottom: 26px;
-      animation: fadeSlideUp 0.4s ease;
-    }
-
-    .cert-wrapper.show {
-      display: block;
-    }
-
-    .certificate-frame {
-      background: var(--cert-blue);
-      padding: 18px;
-      border-radius: 6px;
-      box-shadow: 0 20px 45px rgba(10, 25, 47, 0.22);
-      max-width: 860px;
-      margin: 0 auto 18px;
-    }
-
-    .certificate-inner {
-      background: #FFFFFF;
-      position: relative;
-      padding: 46px 56px 40px;
-      text-align: center;
-      overflow: hidden;
-      min-height: 540px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid rgba(141, 170, 200, 0.5);
-    }
-
-    /* Subtle topographic SVG background */
-    .cert-bg-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      opacity: 0.5;
-    }
-
-    /* Ornamental Corners */
-    .corner-ornament {
-      position: absolute;
-      width: 110px;
-      height: 110px;
-      pointer-events: none;
-      z-index: 2;
-    }
-    .corner-tl { top: 10px; left: 10px; }
-    .corner-tr { top: 10px; right: 10px; transform: scaleX(-1); }
-    .corner-bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
-    .corner-br { bottom: 10px; right: 10px; transform: scale(-1, -1); }
-
-    .cert-content {
-      position: relative;
-      z-index: 3;
-    }
-
-    .cert-title-box {
-      display: inline-block;
-      margin: 0 auto 20px;
-      position: relative;
-    }
-
-    .cert-title-rule {
-      height: 2px;
-      background: var(--cert-accent);
-      width: 280px;
-      margin: 6px auto;
-    }
-
-    .cert-title {
-      font-family: 'Tajawal', 'Cairo', sans-serif;
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      font-weight: 800;
-      color: var(--cert-dark);
-      letter-spacing: 1px;
-      line-height: 1.15;
-    }
-
-    .cert-presents {
-      font-size: 1.18rem;
-      font-weight: 700;
-      color: #4A5568;
-      margin-bottom: 10px;
-    }
-
-    .cert-student-name {
-      font-size: clamp(1.7rem, 3.8vw, 2.5rem);
-      font-weight: 800;
-      color: var(--cert-accent);
-      padding-bottom: 8px;
-      border-bottom: 1.5px solid #CBD5E1;
-      display: inline-block;
-      min-width: 260px;
-      margin-bottom: 18px;
-    }
-
-    .cert-congrats {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: #334155;
-      max-width: 560px;
-      margin: 0 auto 10px;
-      line-height: 1.7;
-    }
-
-    .cert-details {
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: var(--cert-dark);
-      margin-bottom: 24px;
-    }
-
-    .cert-footer {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      position: relative;
-      z-index: 3;
-      padding: 0 24px;
-      margin-top: 10px;
-    }
-
-    .cert-col {
-      width: 200px;
-      text-align: center;
-    }
-
-    .cert-sig-text {
-      font-style: italic;
-      font-weight: 800;
-      font-size: 1.18rem;
-      color: var(--navy);
-      padding-bottom: 4px;
-      border-bottom: 2px dotted #475569;
-      margin-bottom: 6px;
-      direction: ltr;
-    }
-
-    .cert-date-text {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--cert-dark);
-      padding-bottom: 4px;
-      border-bottom: 2px dotted #475569;
-      margin-bottom: 6px;
-    }
-
-    .cert-col-label {
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: var(--cert-dark);
-    }
-
+    /* Custom Certificate Metallic Seal */
     .cert-seal {
-      width: 84px;
-      height: 84px;
+      width: 86px;
+      height: 86px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #FCE89D 0%, #D4AF37 45%, #A67C00 85%, #8A6500 100%);
       box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.2),
+        0 4px 14px rgba(0, 0, 0, 0.22),
         inset 0 0 0 4px rgba(255, 255, 255, 0.45),
         inset 0 0 0 7px rgba(138, 101, 0, 0.4);
-      position: relative;
       flex-shrink: 0;
     }
 
-    .cert-actions {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    /* ===== REVIEW SECTION ===== */
-    .review-container {
-      background: var(--white);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-      display: none;
-    }
-
-    .review-container.show { display: block; animation: fadeSlideUp 0.35s ease; }
-
-    .review-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 2px solid var(--bg);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-
-    .review-header h3 { color: var(--navy); font-size: 1.2rem; font-weight: 800; }
-
-    .review-item {
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 12px;
-      background: #F8FAFC;
-    }
-
-    .review-item.is-correct { border-right: 5px solid var(--success); }
-    .review-item.is-wrong { border-right: 5px solid var(--danger); }
-
-    .review-q { font-weight: 700; color: var(--navy); margin-bottom: 8px; font-size: 1rem; }
-    .review-ans { font-size: 0.92rem; font-weight: 600; margin-bottom: 4px; }
-    .text-success { color: #059669; }
-    .text-danger { color: #DC2626; }
-    .text-muted { color: var(--text-muted); }
-
-    footer {
-      text-align: center;
-      padding: 18px 12px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    footer strong { color: var(--navy); }
-
-    /* ===== NAME MODAL ===== */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 25, 47, 0.65);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1000;
-      animation: fadeSlideUp 0.25s ease;
-    }
-    .modal-overlay.show {
-      display: flex;
-    }
-    .modal-box {
-      background: var(--white);
-      border-radius: 22px;
-      padding: 28px 24px;
-      width: 100%;
-      max-width: 440px;
-      box-shadow: 0 25px 50px -12px rgba(10, 25, 47, 0.35);
-      text-align: center;
-      border: 1px solid var(--card-border);
-      animation: popIn 0.25s ease;
-    }
-    .modal-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
-      background: rgba(30, 58, 138, 0.1);
-      color: var(--royal);
-      font-size: 1.7rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 12px;
-    }
-    .modal-box h3 {
-      color: var(--navy);
-      font-size: 1.35rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-    .modal-box p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      margin-bottom: 18px;
-    }
-    .modal-input {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 12px;
-      border: 2px solid var(--card-border);
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--navy);
-      text-align: center;
-      transition: var(--transition);
-      background: #F8FAFC;
-    }
-    .modal-input:focus {
-      outline: none;
-      border-color: var(--royal);
-      background: var(--white);
-      box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.12);
-    }
-    .modal-error {
-      color: #DC2626;
-      font-size: 0.86rem;
-      font-weight: 700;
-      margin-top: 8px;
-      min-height: 20px;
-      display: none;
-    }
-    .modal-error.show {
-      display: block;
-    }
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 18px;
-    }
-    .modal-actions button {
-      flex: 1;
-    }
-
-    /* ===== PRINT STYLES (CERTIFICATE ONLY, LANDSCAPE) ===== */
+    /* Print only the certificate in landscape */
     @media print {
       @page {
         size: landscape;
         margin: 8mm;
       }
       body {
-        background: #FFFFFF !important;
+        background: #ffffff !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
       body * {
         visibility: hidden;
       }
-      #certificate-printable, #certificate-printable * {
+      #certificate-printable,
+      #certificate-printable * {
         visibility: visible;
       }
       #certificate-printable {
         position: fixed !important;
-        left: 0 !important;
-        top: 0 !important;
+        inset: 0 !important;
         width: 100% !important;
         height: 100% !important;
         max-width: none !important;
         margin: 0 !important;
-        box-shadow: none !important;
         border-radius: 0 !important;
+        box-shadow: none !important;
         display: flex !important;
       }
-      #certificate-printable .certificate-inner {
-        width: 100%;
-        height: 100%;
-        min-height: 0;
-      }
-    }
-
-    @media (max-width: 680px) {
-      .certificate-inner { padding: 34px 20px 28px; min-height: 440px; }
-      .cert-footer { flex-direction: column; align-items: center; gap: 18px; }
-      .cert-col { width: 100%; max-width: 240px; }
-      .cert-seal { order: -1; }
-      .quiz-nav { flex-direction: column-reverse; }
-      .quiz-nav button { width: 100%; }
     }
   </style>
 </head>
-<body>
+<body class="text-slate-900 flex flex-col min-h-screen">
 
-  <div class="container">
-    <!-- ===== HOME SCREEN ===== -->
+  <div class="w-full max-w-6xl mx-auto px-4 py-6 flex-1">
+
+    <!-- ==================== HOME SCREEN ==================== -->
     <section id="home-screen" class="screen active">
-      <div class="hero">
-        <div class="badge">✨ إعداد: Eng Rahma ayman</div>
-        <h1>مبادئ المالية العامة</h1>
-        <p>بنك الأسئلة التفاعلي (الميت والكويزات) مع عداد الوقت وشهادات التقدير</p>
-        <div id="total-attempts-badge" class="total-attempts-bar">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy via-royal to-blue-800 text-white p-8 md:p-10 text-center shadow-2xl mb-8">
+        <div class="absolute -top-24 -left-16 w-64 h-64 bg-white/5 rounded-full pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-12 w-56 h-56 bg-white/5 rounded-full pointer-events-none"></div>
+
+        <div class="relative z-10 inline-flex items-center gap-2 bg-white/15 border border-white/25 px-4 py-1.5 rounded-full text-sm font-bold mb-4">
+          <span>✨ إعداد: Eng Rahma ayman</span>
+        </div>
+        <h1 class="relative z-10 text-3xl md:text-4xl font-extrabold mb-2">مبادئ المالية العامة - اختبار تفاعلي</h1>
+        <p class="relative z-10 text-blue-100 text-base md:text-lg max-w-2xl mx-auto mb-5">
+          بنك أسئلة متكامل ومقسم إلى 8 اختبارات مستقلة مع عداد للوقت، تتبع لعدد المحاولات، وشهادات تقدير فورية للمتميزين
+        </p>
+        <div id="total-attempts-badge" class="relative z-10 inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-400/40 text-emerald-100 px-5 py-2 rounded-full text-sm font-bold">
           🏆 إجمالي مرات المحاولة: 0
         </div>
       </div>
 
-      <div class="cards-grid">
-        <div class="mode-card" onclick="openNameModal('midterm')">
-          <div class="mode-icon">١</div>
-          <h3>اختبار الميت</h3>
-          <div class="mode-meta-row">
-            <span class="mode-count">20 سؤالاً</span>
-            <span id="attempts-midterm" class="mode-attempt">المحاولات: 0</span>
-          </div>
-          <p class="mode-desc">أسئلة الميدتيرم (صح وخطأ + اختيار من متعدد)</p>
-          <span class="cert-rule">🎖️ الشهادة من 18 / 20 فأكثر</span>
-          <div class="mode-cta">ابدأ الاختبار</div>
-        </div>
-
-        <div class="mode-card" onclick="openNameModal('quiz')">
-          <div class="mode-icon">٢</div>
-          <h3>اختبار الكويز</h3>
-          <div class="mode-meta-row">
-            <span class="mode-count">20 سؤالاً</span>
-            <span id="attempts-quiz" class="mode-attempt">المحاولات: 0</span>
-          </div>
-          <p class="mode-desc">أسئلة الكويزات الشاملة للمفاهيم الأساسية</p>
-          <span class="cert-rule">🎖️ الشهادة من 18 / 20 فأكثر</span>
-          <div class="mode-cta">ابدأ الاختبار</div>
-        </div>
-
-        <div class="mode-card" onclick="openNameModal('all')">
-          <div class="mode-icon">★</div>
-          <h3>الاختبار الشامل</h3>
-          <div class="mode-meta-row">
-            <span class="mode-count">40 سؤالاً</span>
-            <span id="attempts-all" class="mode-attempt">المحاولات: 0</span>
-          </div>
-          <p class="mode-desc">مراجعة كاملة تجمع أسئلة الميت والكويز معاً</p>
-          <span class="cert-rule">🎖️ الشهادة من 35 / 40 فأكثر</span>
-          <div class="mode-cta">ابدأ الاختبار الشامل</div>
-        </div>
+      <!-- 8 Independent Quiz Cards Grid -->
+      <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Rendered dynamically by JS -->
       </div>
     </section>
 
-    <!-- ===== QUIZ SCREEN (SINGLE QUESTION VIEW) ===== -->
-    <section id="quiz-screen" class="screen">
-      <div class="quiz-topbar">
-        <button class="btn-ghost" onclick="confirmExitHome()">← الرئيسية</button>
-        <div class="quiz-meta">
-          <span id="section-label" class="pill pill-navy">اختبار الميت</span>
-          <span id="timer-display" class="pill pill-timer">⏱ 00:00</span>
-          <span id="question-counter" class="pill pill-navy">السؤال 1 من 20</span>
+    <!-- ==================== QUIZ SCREEN ==================== -->
+    <section id="quiz-screen" class="screen max-w-4xl mx-auto">
+      <!-- Sticky Topbar -->
+      <div class="sticky top-3 z-20 bg-white/95 backdrop-blur border border-slate-200 rounded-2xl p-3.5 shadow-lg flex flex-wrap items-center justify-between gap-3 mb-4">
+        <button onclick="exitToHome()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy font-bold text-sm transition flex items-center gap-1.5">
+          ← الرئيسية
+        </button>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="quiz-title-badge" class="px-3 py-1.5 rounded-full bg-navy/10 text-navy font-bold text-xs md:text-sm">الميدتيرم</span>
+          <span id="timer-display" dir="ltr" class="px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-royal font-bold text-xs md:text-sm tabular-nums">⏱ 00:00</span>
+          <span id="question-counter" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 font-bold text-xs md:text-sm">السؤال 1 من 20</span>
         </div>
-        <button class="btn-danger-outline" onclick="finishQuiz()">إنهاء الآن</button>
+
+        <button onclick="finishQuiz()" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 font-bold text-sm transition">
+          إنهاء الآن
+        </button>
       </div>
 
-      <div class="progress-wrap">
-        <div id="progress-fill" class="progress-fill"></div>
+      <!-- Progress Bar -->
+      <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden mb-6">
+        <div id="progress-fill" class="h-full w-0 bg-gradient-to-l from-royal to-blue-500 rounded-full transition-all duration-300"></div>
       </div>
 
-      <div id="question-card" class="question-card">
-        <div class="q-header">
-          <span id="q-number" class="q-number">سؤال 1</span>
-          <span id="q-section-tag" class="q-section-tag">الميت</span>
+      <!-- Single Question Card -->
+      <div id="question-card" class="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-xl mb-6 pop-in">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <span id="q-number" class="px-4 py-1 rounded-full bg-blue-50 text-royal font-extrabold text-sm">سؤال 1</span>
+          <span id="q-type-tag" class="text-slate-500 font-bold text-xs md:text-sm">اختيار من متعدد</span>
         </div>
-        <h2 id="q-text" class="q-text"></h2>
-        <div id="options-list" class="options-list"></div>
-        <div id="feedback-box" class="feedback-box"></div>
+
+        <h2 id="q-text" class="text-xl md:text-2xl font-extrabold text-navy leading-relaxed mb-6"></h2>
+
+        <div id="options-list" class="grid gap-3">
+          <!-- Options rendered dynamically (NO live feedback) -->
+        </div>
       </div>
 
-      <div class="quiz-nav">
-        <button id="prev-btn" class="btn-secondary" onclick="prevQuestion()">→ السؤال السابق</button>
-        <button id="next-btn" class="btn-primary" onclick="nextQuestion()">السؤال التالي ←</button>
-        <button id="finish-btn" class="btn-success" onclick="finishQuiz()" style="display: none;">إنهاء الاختبار وعرض النتيجة ✓</button>
+      <!-- Navigation Controls -->
+      <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <button id="prev-btn" onclick="prevQuestion()" class="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-navy border border-slate-300 font-bold text-base transition disabled:opacity-40 disabled:cursor-not-allowed">
+          → السؤال السابق
+        </button>
+
+        <button id="next-btn" onclick="nextQuestion()" class="px-6 py-3.5 rounded-xl bg-royal hover:bg-navy text-white font-bold text-base shadow-lg transition">
+          السؤال التالي ←
+        </button>
+
+        <button id="finish-btn" onclick="finishQuiz()" class="hidden px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-lg transition">
+          إنهاء الاختبار وعرض النتيجة ✓
+        </button>
       </div>
     </section>
 
-    <!-- ===== RESULTS SCREEN ===== -->
-    <section id="results-screen" class="screen">
-      <div class="result-hero">
-        <div class="score-ring">
-          <strong id="final-score">0 / 20</strong>
-          <span id="final-percent">0%</span>
+    <!-- ==================== RESULTS & REVIEW SCREEN ==================== -->
+    <section id="results-screen" class="screen max-w-4xl mx-auto">
+      <!-- Result Summary Hero -->
+      <div class="rounded-3xl bg-gradient-to-br from-navy via-royal to-blue-800 text-white p-8 text-center shadow-2xl mb-6">
+        <div class="w-36 h-36 mx-auto rounded-full bg-white/10 border-4 border-white/30 flex flex-col items-center justify-center mb-4 pop-in">
+          <strong id="final-score" class="text-3xl font-extrabold leading-tight">0 / 20</strong>
+          <span id="final-percent" class="text-sm font-bold text-blue-100">0%</span>
         </div>
-        <h2 id="final-grade" class="result-grade">أحسنت!</h2>
-        <p id="final-subtitle">انتهيت من الاختبار بنجاح</p>
-        <p id="final-student-display" style="margin-top:6px; font-weight:700; color:#DBEAFE;"></p>
-        <div class="result-stats">
-          <div id="stat-time" class="stat-chip">⏱ الزمن: 00:00</div>
-          <div id="stat-attempts" class="stat-chip">🔁 عدد مرات المحاولة: 1</div>
-          <div id="stat-correct" class="stat-chip">✓ صحيحة: 0</div>
-          <div id="stat-wrong" class="stat-chip">✕ خاطئة: 0</div>
+
+        <h2 id="final-grade" class="text-2xl md:text-3xl font-extrabold mb-1">أحسنت!</h2>
+        <p id="final-subtitle" class="text-blue-100 text-sm md:text-base mb-2"></p>
+        <p id="final-student-display" class="text-white font-bold text-base md:text-lg mb-5"></p>
+
+        <div class="flex flex-wrap justify-center gap-2.5">
+          <div id="stat-time" class="bg-white/15 px-4 py-2 rounded-xl text-sm font-bold">⏱ الزمن: 00:00</div>
+          <div id="stat-attempts" class="bg-white/15 px-4 py-2 rounded-xl text-sm font-bold">🔁 المحاولات: 1</div>
+          <div id="stat-correct" class="bg-emerald-500/25 border border-emerald-400/30 px-4 py-2 rounded-xl text-sm font-bold">✓ صحيحة: 0</div>
+          <div id="stat-wrong" class="bg-red-500/25 border border-red-400/30 px-4 py-2 rounded-xl text-sm font-bold">✕ خاطئة: 0</div>
         </div>
       </div>
 
-      <div id="cert-status-banner" class="cert-status-banner"></div>
+      <!-- Certificate Eligibility Banner -->
+      <div id="cert-status-banner" class="rounded-2xl p-4 text-center font-bold mb-6 shadow-sm"></div>
 
-      <div class="result-actions">
-        <button id="show-cert-btn" class="btn-gold" onclick="toggleCertificate()" style="display: none;">
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap justify-center gap-3 mb-8">
+        <button id="show-cert-btn" onclick="toggleCertificate()" class="hidden px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 hover:brightness-105 text-white font-bold shadow-lg transition">
           🎖️ عرض شهادة التقدير
         </button>
-        <button class="btn-primary" onclick="restartQuiz()">↻ إعادة الاختبار</button>
-        <button class="btn-secondary" onclick="toggleReview()">📋 مراجعة الإجابات</button>
-        <button class="btn-ghost" onclick="goHome()">🏠 العودة للقائمة الرئيسية</button>
+        <button onclick="restartQuiz()" class="px-5 py-3 rounded-xl bg-royal hover:bg-navy text-white font-bold shadow-md transition">
+          ↻ إعادة الاختبار
+        </button>
+        <button onclick="toggleReview()" class="px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-navy border border-slate-300 font-bold shadow-sm transition">
+          📋 مراجعة الإجابات
+        </button>
+        <button onclick="goHome()" class="px-5 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-navy font-bold transition">
+          🏠 القائمة الرئيسية
+        </button>
       </div>
 
-      <!-- ===== CERTIFICATE DISPLAY (EXACT MATCH) ===== -->
-      <div id="cert-wrapper" class="cert-wrapper">
-        <div id="certificate-printable" class="certificate-frame">
-          <div class="certificate-inner">
-            <!-- Topographic wavy lines background -->
-            <svg class="cert-bg-svg" viewBox="0 0 800 540" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-              <g fill="none" stroke="#CBD5E1" stroke-width="1">
+      <!-- Custom Certificate of Appreciation -->
+      <div id="cert-wrapper" class="hidden mb-8">
+        <div id="certificate-printable" class="bg-certBlue p-4 sm:p-5 rounded-lg shadow-2xl mx-auto max-w-4xl">
+          <div class="relative bg-white border border-certBlue/60 px-6 sm:px-14 py-10 sm:py-12 text-center overflow-hidden min-h-[500px] flex flex-col justify-between">
+            <!-- Subtle Topographic Wave Background SVG -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-45" viewBox="0 0 800 540" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <g fill="none" stroke="#CBD5E1" stroke-width="1.2">
                 <path d="M-20,80 C120,20 220,160 360,90 C500,20 620,140 820,60" />
-                <path d="M-20,130 C140,70 240,210 390,140 C540,70 650,190 820,110" />
-                <path d="M-20,190 C150,130 270,270 420,200 C570,130 670,250 820,170" />
-                <path d="M-20,260 C130,200 280,340 430,260 C580,180 690,320 820,240" />
-                <path d="M-20,330 C160,270 290,410 450,330 C610,250 700,390 820,310" />
-                <path d="M-20,400 C170,340 310,480 470,400 C630,320 710,460 820,380" />
-                <path d="M-20,470 C180,410 330,540 490,470 C650,400 720,530 820,450" />
+                <path d="M-20,140 C140,80 240,220 390,150 C540,80 650,200 820,120" />
+                <path d="M-20,210 C150,150 270,290 420,220 C570,150 670,270 820,190" />
+                <path d="M-20,280 C130,220 280,360 430,280 C580,200 690,340 820,260" />
+                <path d="M-20,350 C160,290 290,430 450,350 C610,270 700,410 820,330" />
+                <path d="M-20,420 C170,360 310,500 470,420 C630,340 710,480 820,400" />
+                <path d="M-20,490 C180,430 330,560 490,490 C650,420 720,550 820,470" />
               </g>
             </svg>
 
-            <!-- Ornamental Corners -->
-            <svg class="corner-ornament corner-tl" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
-              <path d="M8,100 L8,8 L100,8" fill="none" stroke="#5D82A8" stroke-width="2"/>
-              <path d="M16,80 L16,16 L80,16" fill="none" stroke="#8DAAC8" stroke-width="1.2"/>
-              <path d="M16,44 Q44,44 44,16" fill="none" stroke="#5D82A8" stroke-width="1.4"/>
+            <!-- Ornate Navy/Blue Corners -->
+            <svg class="absolute top-2.5 left-2.5 w-24 h-24 pointer-events-none" viewBox="0 0 110 110">
+              <path d="M8,100 L8,8 L100,8" fill="none" stroke="#5D82A8" stroke-width="2.2"/>
+              <path d="M16,80 L16,16 L80,16" fill="none" stroke="#8DAAC8" stroke-width="1.4"/>
+              <path d="M16,46 Q46,46 46,16" fill="none" stroke="#5D82A8" stroke-width="1.5"/>
               <ellipse cx="32" cy="32" rx="4" ry="8" transform="rotate(-45 32 32)" fill="#5D82A8"/>
               <ellipse cx="48" cy="18" rx="3" ry="6" transform="rotate(-70 48 18)" fill="#8DAAC8"/>
               <ellipse cx="18" cy="48" rx="3" ry="6" transform="rotate(-20 18 48)" fill="#8DAAC8"/>
             </svg>
-            <svg class="corner-ornament corner-tr" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
-              <path d="M8,100 L8,8 L100,8" fill="none" stroke="#5D82A8" stroke-width="2"/>
-              <path d="M16,80 L16,16 L80,16" fill="none" stroke="#8DAAC8" stroke-width="1.2"/>
-              <path d="M16,44 Q44,44 44,16" fill="none" stroke="#5D82A8" stroke-width="1.4"/>
+            <svg class="absolute top-2.5 right-2.5 w-24 h-24 pointer-events-none scale-x-[-1]" viewBox="0 0 110 110">
+              <path d="M8,100 L8,8 L100,8" fill="none" stroke="#5D82A8" stroke-width="2.2"/>
+              <path d="M16,80 L16,16 L80,16" fill="none" stroke="#8DAAC8" stroke-width="1.4"/>
+              <path d="M16,46 Q46,46 46,16" fill="none" stroke="#5D82A8" stroke-width="1.5"/>
               <ellipse cx="32" cy="32" rx="4" ry="8" transform="rotate(-45 32 32)" fill="#5D82A8"/>
               <ellipse cx="48" cy="18" rx="3" ry="6" transform="rotate(-70 48 18)" fill="#8DAAC8"/>
               <ellipse cx="18" cy="48" rx="3" ry="6" transform="rotate(-20 18 48)" fill="#8DAAC8"/>
             </svg>
-            <svg class="corner-ornament corner-bl" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
-              <path d="M8,100 L8,8 L100,8" fill="none" stroke="#5D82A8" stroke-width="2"/>
-              <path d="M16,80 L16,16 L80,16" fill="none" stroke="#8DAAC8" stroke-width="1.2"/>
-              <path d="M16,44 Q44,44 44,16" fill="none" stroke="#5D82A8" stroke-width="1.4"/>
+            <svg class="absolute bottom-2.5 left-2.5 w-24 h-24 pointer-events-none scale-y-[-1]" viewBox="0 0 110 110">
+              <path d="M8,100 L8,8 L100,8" fill="none" stroke="#5D82A8" stroke-width="2.2"/>
+              <path d="M16,80 L16,16 L80,16" fill="none" stroke="#8DAAC8" stroke-width="1.4"/>
+              <path d="M16,46 Q46,46 46,16" fill="none" stroke="#5D82A8" stroke-width="1.5"/>
               <ellipse cx="32" cy="32" rx="4" ry="8" transform="rotate(-45 32 32)" fill="#5D82A8"/>
               <ellipse cx="48" cy="18" rx="3" ry="6" transform="rotate(-70 48 18)" fill="#8DAAC8"/>
               <ellipse cx="18" cy="48" rx="3" ry="6" transform="rotate(-20 18 48)" fill="#8DAAC8"/>
             </svg>
-            <svg class="corner-ornament corner-br" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
-              <path d="M8,100 L8,8 L100,8" fill="none" stroke="#5D82A8" stroke-width="2"/>
-              <path d="M16,80 L16,16 L80,16" fill="none" stroke="#8DAAC8" stroke-width="1.2"/>
-              <path d="M16,44 Q44,44 44,16" fill="none" stroke="#5D82A8" stroke-width="1.4"/>
+            <svg class="absolute bottom-2.5 right-2.5 w-24 h-24 pointer-events-none scale-[-1]" viewBox="0 0 110 110">
+              <path d="M8,100 L8,8 L100,8" fill="none" stroke="#5D82A8" stroke-width="2.2"/>
+              <path d="M16,80 L16,16 L80,16" fill="none" stroke="#8DAAC8" stroke-width="1.4"/>
+              <path d="M16,46 Q46,46 46,16" fill="none" stroke="#5D82A8" stroke-width="1.5"/>
               <ellipse cx="32" cy="32" rx="4" ry="8" transform="rotate(-45 32 32)" fill="#5D82A8"/>
               <ellipse cx="48" cy="18" rx="3" ry="6" transform="rotate(-70 48 18)" fill="#8DAAC8"/>
               <ellipse cx="18" cy="48" rx="3" ry="6" transform="rotate(-20 18 48)" fill="#8DAAC8"/>
             </svg>
 
-            <div class="cert-content">
-              <div class="cert-title-box">
-                <svg width="260" height="24" viewBox="0 0 260 24" style="display:block;margin:0 auto;">
+            <!-- Certificate Main Content -->
+            <div class="relative z-10">
+              <div class="inline-block mb-4">
+                <svg class="mx-auto mb-1" width="240" height="20" viewBox="0 0 260 24">
                   <path d="M20,14 Q65,2 110,14 T130,6 T150,14 Q195,2 240,14" fill="none" stroke="#5D82A8" stroke-width="2"/>
                   <circle cx="130" cy="6" r="3" fill="#5D82A8"/>
                 </svg>
-                <div class="cert-title-rule"></div>
-                <h2 class="cert-title">شهادة تقدير</h2>
-                <div class="cert-title-rule"></div>
-                <svg width="260" height="24" viewBox="0 0 260 24" style="display:block;margin:0 auto;transform:scaleY(-1);">
+                <div class="h-0.5 bg-certAccent w-64 mx-auto mb-1.5"></div>
+                <h2 class="font-tajawal text-3xl sm:text-5xl font-extrabold text-certDark tracking-wide">شهادة تقدير</h2>
+                <div class="h-0.5 bg-certAccent w-64 mx-auto mt-1.5"></div>
+                <svg class="mx-auto mt-1 scale-y-[-1]" width="240" height="20" viewBox="0 0 260 24">
                   <path d="M20,14 Q65,2 110,14 T130,6 T150,14 Q195,2 240,14" fill="none" stroke="#5D82A8" stroke-width="2"/>
                   <circle cx="130" cy="6" r="3" fill="#5D82A8"/>
                 </svg>
               </div>
 
-              <p class="cert-presents">تقدم هذه الشهادة إلى</p>
-              <div id="cert-student-name" class="cert-student-name">رحمه ايمن</div>
-              <p class="cert-congrats">
-                تهانينا لك على مستواك الرائع مع الشكر والتقدير<br>
+              <p class="text-slate-600 font-bold text-lg mb-2">تقدم هذه الشهادة إلى</p>
+              <div id="cert-student-name" class="text-2xl sm:text-4xl font-extrabold text-certAccent border-b-2 border-slate-300 inline-block min-w-[240px] pb-2 mb-5"></div>
+
+              <p class="text-slate-700 font-bold text-base sm:text-lg max-w-xl mx-auto leading-relaxed mb-2">
+                تهانينا لك على مستواك الرائع مع الشكر والتقدير<br/>
                 وأطيب الأمنيات لك بالمزيد من النجاح والتوفيق.
               </p>
-              <p id="cert-details" class="cert-details">
-                وذلك لاجتياز اختبار (الميت - مبادئ المالية العامة) بدرجة 20 من 20 في زمن 01:30
-              </p>
+              <p id="cert-details" class="text-certDark font-extrabold text-sm sm:text-base mb-6"></p>
             </div>
 
-            <div class="cert-footer">
-              <div class="cert-col">
-                <div id="cert-date" class="cert-date-text">٢٨ ديسمبر ٢٠٢٦</div>
-                <div class="cert-col-label">التاريخ</div>
+            <!-- Certificate Footer (Date, Seal, Signature) -->
+            <div class="relative z-10 flex flex-col sm:flex-row items-center sm:items-end justify-between gap-6 px-2 sm:px-6 mt-4">
+              <div class="w-48 text-center">
+                <div id="cert-date" class="text-certDark font-bold text-base border-b-2 border-dotted border-slate-500 pb-1 mb-1.5"></div>
+                <div class="text-certDark font-extrabold text-sm">التاريخ</div>
               </div>
-              <div class="cert-seal"></div>
-              <div class="cert-col">
-                <div class="cert-sig-text">Eng Rahma ayman</div>
-                <div class="cert-col-label">الإمضاء</div>
+
+              <div class="cert-seal order-first sm:order-none"></div>
+
+              <div class="w-48 text-center">
+                <div dir="ltr" class="text-navy italic font-extrabold text-lg border-b-2 border-dotted border-slate-500 pb-1 mb-1.5">Eng Rahma ayman</div>
+                <div class="text-certDark font-extrabold text-sm">الإمضاء</div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="cert-actions">
-          <button class="btn-primary" onclick="printCertificate()">🖨️ طباعة الشهادة / حفظ PDF</button>
-          <button class="btn-gold" onclick="downloadCertificatePNG()">📥 تحميل الشهادة كصورة PNG</button>
+        <div class="flex flex-wrap justify-center gap-3 mt-5">
+          <button onclick="printCertificate()" class="px-6 py-3 rounded-xl bg-royal hover:bg-navy text-white font-bold shadow-md transition">
+            🖨️ طباعة الشهادة / حفظ PDF
+          </button>
+          <button onclick="downloadCertificatePNG()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 hover:brightness-105 text-white font-bold shadow-md transition">
+            📥 تحميل الشهادة كصورة PNG
+          </button>
         </div>
       </div>
 
-      <!-- ===== REVIEW SECTION ===== -->
-      <div id="review-container" class="review-container">
-        <div class="review-header">
-          <h3>مراجعة تفصيلية للإجابات</h3>
-          <span id="review-mode-tag" class="pill pill-navy"></span>
+      <!-- Detailed Review Section -->
+      <div id="review-container" class="hidden bg-white border border-slate-200 rounded-3xl p-6 shadow-xl">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-5">
+          <h3 class="text-xl font-extrabold text-navy">مراجعة تفصيلية للإجابات</h3>
+          <span id="review-mode-tag" class="px-3 py-1 rounded-full bg-navy/10 text-navy font-bold text-xs"></span>
         </div>
-        <div id="review-list"></div>
+        <div id="review-list" class="space-y-3"></div>
       </div>
     </section>
+
   </div>
 
-  <footer>
-    اختبار تفاعلي: مبادئ المالية العامة • إعداد: <strong>Eng Rahma ayman</strong>
+  <footer class="text-center py-5 text-slate-500 text-sm font-semibold">
+    مبادئ المالية العامة - اختبار تفاعلي • إعداد: <strong class="text-navy">Eng Rahma ayman</strong>
   </footer>
 
-  <!-- ===== STUDENT NAME MODAL ===== -->
-  <div id="name-modal" class="modal-overlay" onclick="handleModalOverlayClick(event)">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="modal-icon">✍️</div>
-      <h3 id="modal-title">اكتب اسمك</h3>
-      <p>يرجى إدخال اسمك ثلاثياً ليظهر في النتيجة وشهادة التقدير</p>
+  <!-- ==================== STUDENT NAME MODAL ==================== -->
+  <div id="name-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy/70 backdrop-blur-sm p-4" onclick="if(event.target===this) closeNameModal()">
+    <div class="bg-white rounded-3xl p-7 w-full max-w-md shadow-2xl border border-slate-200 text-center pop-in">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-50 text-royal flex items-center justify-center text-2xl mb-3">✍️</div>
+      <h3 class="text-2xl font-extrabold text-navy mb-1">اكتب اسمك</h3>
+      <p class="text-slate-500 text-sm mb-5">يرجى إدخال اسمك ليظهر في النتيجة وشهادة التقدير</p>
       <input
         id="modal-student-input"
         type="text"
-        class="modal-input"
         placeholder="مثال: رحمه ايمن"
         onkeydown="if(event.key==='Enter') confirmNameAndStart()"
+        class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-royal focus:outline-none text-center font-bold text-navy bg-slate-50 focus:bg-white transition"
       />
-      <div id="modal-error" class="modal-error">⚠️ من فضلك اكتب اسمك أولاً قبل بدء الاختبار</div>
-      <div class="modal-actions">
-        <button class="btn-primary" onclick="confirmNameAndStart()">تأكيد وبدء الاختبار</button>
-        <button class="btn-secondary" onclick="closeNameModal()">إلغاء</button>
+      <p id="modal-error" class="hidden text-red-600 text-sm font-bold mt-2">⚠️ من فضلك اكتب اسمك أولاً قبل بدء الاختبار</p>
+      <div class="flex gap-3 mt-5">
+        <button onclick="confirmNameAndStart()" class="flex-1 py-3 rounded-xl bg-royal hover:bg-navy text-white font-bold transition shadow-md">
+          تأكيد وبدء الاختبار
+        </button>
+        <button onclick="closeNameModal()" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy font-bold transition">
+          إلغاء
+        </button>
       </div>
     </div>
   </div>
 
   <script>
-    // ===== QUESTIONS DATA =====
+    // ==================== QUESTION BANKS ====================
+    // 1. Midterm (20 Qs)
     const midtermQuestions = [
-      { section: "الميت", q: "لا يوجد فرق بين الموازنة العامة والموازنة النقدية.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
-      { section: "الميت", q: "يتوقف أثر الإنفاق العام على سلوك المستهلك على...........", options: ["أ) أثر الدخل", "ب) معدل الفائدة", "ج) معدل الضرائب", "د) معدل التضخم"], correct: 0 },
-      { section: "الميت", q: "يتحقق الأثر المباشر للإنفاق العام على الاستهلاك القومي من خلال..............", options: ["أ) المشتريات الحكومية", "ب) الضرائب", "ج) الادخار", "د) الدخل"], correct: 0 },
-      { section: "الميت", q: "يتحقق الأثر المباشر للإنفاق العام على الاستهلاك القومي من خلال المشتريات الحكومية.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
-      { section: "الميت", q: "تؤدي الزيادة في الإنفاق إلى زيادات متتالية في الاستهلاك من خلال...............", options: ["أ) مضاعف الاستهلاك", "ب) معجل الاستثمار", "ج) الضرائب", "د) المرتبات"], correct: 0 },
-      { section: "الميت", q: "تؤدي الزيادة في الإنفاق إلى زيادات متتالية في الاستثمار من خلال معجل الاستثمار.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
-      { section: "الميت", q: "تؤدي الزيادة في الإنفاق إلى زيادات متتالية في الاستهلاك من خلال مضاعف الاستهلاك.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
-      { section: "الميت", q: "يتم تقدير الموازنة النقدية بالعملة المحلية.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
-      { section: "الميت", q: "يقصد بـ... عدم توجيه إيراد معين لمواجهة مصروف معين.", options: ["أ) عدم تخصيص الموازنة", "ب) شمول وعموم الموازنة", "ج) توازن الموازنة", "د) سنوية الموازنة"], correct: 0 },
-      { section: "الميت", q: "يترتب على الإنفاق العام زيادة في معدل النمو الاقتصادي إذا كان الإنفاق..........", options: ["أ) استثماري", "ب) استهلاكي", "ج) داخلي", "د) خارجي"], correct: 0 },
-      { section: "الميت", q: "يتحقق الأثر المباشر للإنفاق على الناتج القومي من خلال الإنفاق الاستثماري.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
-      { section: "الميت", q: "يتم تقدير الموازنة العامة بالعملة الأجنبية.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
-      { section: "الميت", q: "يتم تقدير الموازنة العامة من جانب وزارة المالية.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
-      { section: "الميت", q: "عبارة عن وثيقة معتمدة تتضمن إيرادات ونفقات الدولة لمدة عام.", options: ["أ) الموازنة العامة", "ب) الميزانية العمومية", "ج) قائمة الدخل", "د) ميزان المدفوعات"], correct: 0 },
-      { section: "الميت", q: "لا يوجد فرق بين النفقات الإدارية والنفقات الاجتماعية.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
-      { section: "الميت", q: "يتكون هيكل الموازنة العامة من موازنة..........", options: ["أ) جارية", "ب) الاعتماد", "ج) التوازن", "د) الشمول"], correct: 0 },
-      { section: "الميت", q: "يقصد بـ.......... تعادل قيمة الإيرادات مع النفقات العامة.", options: ["أ) توازن الموازنة", "ب) شمول وعموم الموازنة", "ج) عدم تخصيص الموازنة", "د) سنوية الموازنة"], correct: 0 },
-      { section: "الميت", q: "تؤدي الزيادة في الإنفاق إلى زيادات متتالية في الاستثمار من خلال.............", options: ["أ) معجل الاستثمار", "ب) مضاعف الاستهلاك", "ج) الضرائب", "د) المرتبات"], correct: 0 },
-      { section: "الميت", q: "يتكون هيكل الموازنة من موازنة العجز (الخزينة) بهدف إظهار العجز ومصادر تمويله.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
-      { section: "الميت", q: "يقصد بـ.......... موازنة واحدة تتضمن جميع الإيرادات والنفقات المتوقعة للدولة خلال عام.", options: ["أ) وحدة الموازنة", "ب) شمول وعموم الموازنة", "ج) توازن الموازنة", "د) سنوية الموازنة"], correct: 0 }
+      { type: "صح / خطأ", q: "لا يوجد فرق بين الموازنة العامة والموازنة النقدية.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "اختيار من متعدد", q: "يتوقف أثر الإنفاق العام على سلوك المستهلك على...........", options: ["أ) أثر الدخل", "ب) معدل الفائدة", "ج) معدل الضرائب", "د) معدل التضخم"], correct: 0 },
+      { type: "اختيار من متعدد", q: "يتحقق الأثر المباشر للإنفاق العام على الاستهلاك القومي من خلال..............", options: ["أ) المشتريات الحكومية", "ب) الضرائب", "ج) الادخار", "د) الدخل"], correct: 0 },
+      { type: "صح / خطأ", q: "يتحقق الأثر المباشر للإنفاق العام على الاستهلاك القومي من خلال المشتريات الحكومية.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "اختيار من متعدد", q: "تؤدي الزيادة في الإنفاق إلى زيادات متتالية في الاستهلاك من خلال...............", options: ["أ) مضاعف الاستهلاك", "ب) معجل الاستثمار", "ج) الضرائب", "د) المرتبات"], correct: 0 },
+      { type: "صح / خطأ", q: "تؤدي الزيادة في الإنفاق إلى زيادات متتالية في الاستثمار من خلال معجل الاستثمار.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "تؤدي الزيادة في الإنفاق إلى زيادات متتالية في الاستهلاك من خلال مضاعف الاستهلاك.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "يتم تقدير الموازنة النقدية بالعملة المحلية.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "اختيار من متعدد", q: "يقصد بـ... عدم توجيه إيراد معين لمواجهة مصروف معين.", options: ["أ) عدم تخصيص الموازنة", "ب) شمول وعموم الموازنة", "ج) توازن الموازنة", "د) سنوية الموازنة"], correct: 0 },
+      { type: "اختيار من متعدد", q: "يترتب على الإنفاق العام زيادة في معدل النمو الاقتصادي إذا كان الإنفاق..........", options: ["أ) استثماري", "ب) استهلاكي", "ج) داخلي", "د) خارجي"], correct: 0 },
+      { type: "صح / خطأ", q: "يتحقق الأثر المباشر للإنفاق على الناتج القومي من خلال الإنفاق الاستثماري.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "يتم تقدير الموازنة العامة بالعملة الأجنبية.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "يتم تقدير الموازنة العامة من جانب وزارة المالية.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "اختيار من متعدد", q: "عبارة عن وثيقة معتمدة تتضمن إيرادات ونفقات الدولة لمدة عام.", options: ["أ) الموازنة العامة", "ب) الميزانية العمومية", "ج) قائمة الدخل", "د) ميزان المدفوعات"], correct: 0 },
+      { type: "صح / خطأ", q: "لا يوجد فرق بين النفقات الإدارية والنفقات الاجتماعية.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "اختيار من متعدد", q: "يتكون هيكل الموازنة العامة من موازنة..........", options: ["أ) جارية", "ب) الاعتماد", "ج) التوازن", "د) الشمول"], correct: 0 },
+      { type: "اختيار من متعدد", q: "يقصد بـ.......... تعادل قيمة الإيرادات مع النفقات العامة.", options: ["أ) توازن الموازنة", "ب) شمول وعموم الموازنة", "ج) عدم تخصيص الموازنة", "د) سنوية الموازنة"], correct: 0 },
+      { type: "اختيار من متعدد", q: "تؤدي الزيادة في الإنفاق إلى زيادات متتالية في الاستثمار من خلال.............", options: ["أ) معجل الاستثمار", "ب) مضاعف الاستهلاك", "ج) الضرائب", "د) المرتبات"], correct: 0 },
+      { type: "صح / خطأ", q: "يتكون هيكل الموازنة من موازنة العجز (الخزينة) بهدف إظهار العجز ومصادر تمويله.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "اختيار من متعدد", q: "يقصد بـ.......... موازنة واحدة تتضمن جميع الإيرادات والنفقات المتوقعة للدولة خلال عام.", options: ["أ) وحدة الموازنة", "ب) شمول وعموم الموازنة", "ج) توازن الموازنة", "د) سنوية الموازنة"], correct: 0 }
     ];
 
+    // 2. Quiz (20 Qs)
     const quizQuestions = [
-      { section: "الكويز", q: "لا يوجد فرق بين الاقتصاد العام والخاص من حيث الهدف من النشاط.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
-      { section: "الكويز", q: "تدخل الحاجة للأمن والقضاء والشرطة ضمن الحاجات العامة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
-      { section: "الكويز", q: "يتم فرض الضرائب بـ.............", options: ["أ) قانون", "ب) قرار", "ج) المساعدات", "د) الهبات"], correct: 0 },
-      { section: "الكويز", q: "يتكون هيكل الموازنة العامة من موازنة..........", options: ["أ) جارية", "ب) الاعتماد", "ج) التوازن", "د) الشمول"], correct: 0 },
-      { section: "الكويز", q: "تستخدم النفقات العامة لإشباع حاجات عامة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
-      { section: "الكويز", q: "تطور دور الدولة في النشاط الاقتصادي من الدولة الحارسة إلى الدولة الحديثة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
-      { section: "الكويز", q: "من أهداف النظام المالي تحقيق..........", options: ["أ) العدالة في توزيع الدخل", "ب) الاعتماد", "ج) التوازن", "د) الشمول"], correct: 0 },
-      { section: "الكويز", q: "من بين المراحل التي تمر بها الموازنة العامة مرحلة الاعتماد.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
-      { section: "الكويز", q: "أثر الإصدار النقدي لتمويل النفقات العامة على الاقتصاد..............", options: ["أ) إيجابي", "ب) سلبي", "ج) محايد", "د) لا يوجد أثر"], correct: 1 },
-      { section: "الكويز", q: "تعني عدم تخصيص إيراد معين لمواجهة مصروفات معينة.", options: ["أ) عدم تخصيص الموازنة", "ب) سنوية الموازنة", "ج) شمول وعمومية الموازنة", "د) توازن الموازنة"], correct: 0 },
-      { section: "الكويز", q: "من أهداف النظام المالي تحقيق الاستقرار الاقتصادي.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
-      { section: "الكويز", q: "المالية العامة هي علم توجيه وتخصيص الموارد لإشباع حاجات عامة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
-      { section: "الكويز", q: "لا يمكن تجنب دفع الضرائب لأنها تفرض على وعاء الدخل.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
-      { section: "الكويز", q: "من بين مراحل إعداد الموازنة العامة مرحلة ..........", options: ["أ) الإعداد", "ب) جارية", "ج) سنوية", "د) رأسمالية"], correct: 0 },
-      { section: "الكويز", q: "لا يوجد فرق بين الاقتصاد العام والخاص من حيث القائم بالنشاط.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
-      { section: "الكويز", q: "لم يختلف دور الدولة في النشاط الاقتصادي عبر المراحل الزمنية المختلفة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
-      { section: "الكويز", q: "من صور تدخل الدولة في النشاط الاقتصادي .........", options: ["أ) الدولة الحارسة", "ب) الدولة القوية", "ج) الدولة القومية", "د) الدولة الضعيفة"], correct: 0 },
-      { section: "الكويز", q: "....... هي عملية تسجيل مختلف أوجه النشاط الاقتصادي.", options: ["أ) الحسابات القومية", "ب) الديون", "ج) الضرائب", "د) الرسوم"], correct: 0 },
-      { section: "الكويز", q: "من أشكال تدخل الدولة في النشاط الاقتصادي ........", options: ["أ) الدولة المنتجة", "ب) الدولة القومية", "ج) الدولة القوية", "د) الدولة العميقة"], correct: 0 },
-      { section: "الكويز", q: "عبارة عن وثيقة معتمدة تتضمن إيرادات ونفقات الدولة لمدة عام.", options: ["أ) الموازنة العامة", "ب) الميزانية العمومية", "ج) قائمة الدخل", "د) ميزان المدفوعات"], correct: 0 }
+      { type: "صح / خطأ", q: "لا يوجد فرق بين الاقتصاد العام والخاص من حيث الهدف من النشاط.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "تدخل الحاجة للأمن والقضاء والشرطة ضمن الحاجات العامة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "اختيار من متعدد", q: "يتم فرض الضرائب بـ.............", options: ["أ) قانون", "ب) قرار", "ج) المساعدات", "د) الهبات"], correct: 0 },
+      { type: "اختيار من متعدد", q: "يتكون هيكل الموازنة العامة من موازنة..........", options: ["أ) جارية", "ب) الاعتماد", "ج) التوازن", "د) الشمول"], correct: 0 },
+      { type: "صح / خطأ", q: "تستخدم النفقات العامة لإشباع حاجات عامة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "تطور دور الدولة في النشاط الاقتصادي من الدولة الحارسة إلى الدولة الحديثة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "اختيار من متعدد", q: "من أهداف النظام المالي تحقيق..........", options: ["أ) العدالة في توزيع الدخل", "ب) الاعتماد", "ج) التوازن", "د) الشمول"], correct: 0 },
+      { type: "صح / خطأ", q: "من بين المراحل التي تمر بها الموازنة العامة مرحلة الاعتماد.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "اختيار من متعدد", q: "أثر الإصدار النقدي لتمويل النفقات العامة على الاقتصاد..............", options: ["أ) إيجابي", "ب) سلبي", "ج) محايد", "د) لا يوجد أثر"], correct: 1 },
+      { type: "اختيار من متعدد", q: "تعني عدم تخصيص إيراد معين لمواجهة مصروفات معينة.", options: ["أ) عدم تخصيص الموازنة", "ب) سنوية الموازنة", "ج) شمول وعمومية الموازنة", "د) توازن الموازنة"], correct: 0 },
+      { type: "صح / خطأ", q: "من أهداف النظام المالي تحقيق الاستقرار الاقتصادي.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "المالية العامة هي علم توجيه وتخصيص الموارد لإشباع حاجات عامة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "لا يمكن تجنب دفع الضرائب لأنها تفرض على وعاء الدخل.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "اختيار من متعدد", q: "من بين مراحل إعداد الموازنة العامة مرحلة ..........", options: ["أ) الإعداد", "ب) جارية", "ج) سنوية", "د) رأسمالية"], correct: 0 },
+      { type: "صح / خطأ", q: "لا يوجد فرق بين الاقتصاد العام والخاص من حيث القائم بالنشاط.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "لم يختلف دور الدولة في النشاط الاقتصادي عبر المراحل الزمنية المختلفة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "اختيار من متعدد", q: "من صور تدخل الدولة في النشاط الاقتصادي .........", options: ["أ) الدولة الحارسة", "ب) الدولة القوية", "ج) الدولة القومية", "د) الدولة الضعيفة"], correct: 0 },
+      { type: "اختيار من متعدد", q: "....... هي عملية تسجيل مختلف أوجه النشاط الاقتصادي.", options: ["أ) الحسابات القومية", "ب) الديون", "ج) الضرائب", "د) الرسوم"], correct: 0 },
+      { type: "اختيار من متعدد", q: "من أشكال تدخل الدولة في النشاط الاقتصادي ........", options: ["أ) الدولة المنتجة", "ب) الدولة القومية", "ج) الدولة القوية", "د) الدولة العميقة"], correct: 0 },
+      { type: "اختيار من متعدد", q: "عبارة عن وثيقة معتمدة تتضمن إيرادات ونفقات الدولة لمدة عام.", options: ["أ) الموازنة العامة", "ب) الميزانية العمومية", "ج) قائمة الدخل", "د) ميزان المدفوعات"], correct: 0 }
     ];
 
-    // ===== STATE & STORAGE KEYS =====
-    const STORAGE_KEY_ATTEMPTS = 'pf_quiz_attempts_v1';
-    const STORAGE_KEY_NAME = 'pf_quiz_student_name_v1';
+    // 4. Lectures (36 Qs)
+    const lecturesQuestions = [
+      { type: "صح / خطأ", q: "تطور دور الدولة في النشاط الاقتصادي.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "تطور دور الدولة من الدولة الحارسة إلى الدولة الحديثة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "تطور دور الدولة من الدولة المتدخلة إلى الدولة المنتجة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "اختيار من متعدد", q: "أياً من التالي يدخل ضمن هيكل الموازنة العامة:", options: ["أ) الموازنة الجارية", "ب) ميزان المدفوعات", "ج) الميزانية العمومية", "د) لا شيء مما سبق"], correct: 0 },
+      { type: "اختيار من متعدد", q: "أياً من التالي يدخل ضمن هيكل الموازنة العامة:", options: ["أ) ميزان المدفوعات", "ب) الموازنة النقدية", "ج) الموازنة الرأسمالية", "د) قائمة الدخل"], correct: 2 },
+      { type: "اختيار من متعدد", q: "أياً من التالي يدخل ضمن هيكل الموازنة العامة:", options: ["أ) الموازنة النقدية", "ب) الميزانية العمومية", "ج) ميزان المدفوعات", "د) موازنة الخزينة"], correct: 3 },
+      { type: "صح / خطأ", q: "سنوية الموازنة تعني تقدير إيرادات وإنفاق الدولة لمدة سنة ونصف.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "سنوية الموازنة تعني تقدير إيرادات وإنفاق الدولة لمدة ثلاثة أشهر.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "وحدة الموازنة تعني موازنة أو اثنين تتضمن تقديرات الإنفاق والإيرادات المتوقعة خلال عام.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "عدم تخصيص الموازنة معناها توجيه إيرادات معينة لمواجهة مصروفات معينة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "يمكن تقسيم الإنفاق العام إلى ثلاثة تقسيمات.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "يمكن تقسيم الإنفاق العام وفقاً لتأثيره على الدخل، الوظيفي، والالتجاء لموارد غير عادية.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "يمكن تقسيم أثر الإنفاق العام على الدخل القومي وفقاً لثلاثة معايير.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "النفقات الحقيقية بها مقابل مثل الخدمات الصحية.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "النفقات التحويلية ليس لها مقابل مثل الإعانات.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "ينقسم الإنفاق العام وفقاً لمعيار المقابل إلى حقيقية وتحويلية.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "يمكن تقسيم الإنفاق العام وفقاً لمعيار الزيادة المباشرة في الإنتاج إلى حقيقية وتحويلية.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "يمكن تقسيم الإنفاق العام وفقاً لمعيار الاستهلاك المباشر للموارد الاقتصادية.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "لا يترتب على الإنفاق العام أي أثر على الناتج القومي.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "لا يترتب على الإنفاق العام أي أثر على الاستهلاك القومي.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "لا يوجد أي أثر للإنفاق العام على توزيع الدخل.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "لا يوجد أي أثر للإنفاق العام على الادخار القومي.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "لا يوجد أي أثر للإنفاق العام على معدل النمو الاقتصادي.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "لا يوجد أي أثر للإنفاق العام على سلوك المستهلك.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "لا يوجد أي أثر للإنفاق العام على دعم المنتجين.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "اختيار من متعدد", q: "يتوقف أثر الإنفاق العام على سلوك المستهلك على:", options: ["أ) أثر الدخل", "ب) معدل الفائدة", "ج) معدل الضرائب", "د) التضخم"], correct: 0 },
+      { type: "اختيار من متعدد", q: "يتوقف أثر الإنفاق العام على سلوك المستهلك على:", options: ["أ) أثر الإحلال", "ب) معدل الفائدة", "ج) معدل الضرائب", "د) معدل التضخم"], correct: 0 },
+      { type: "اختيار من متعدد", q: "يترتب على الإنفاق زيادة في معدل النمو الاقتصادي إذا كان الإنفاق:", options: ["أ) استثماري", "ب) استهلاكي", "ج) داخلي", "د) خارجي"], correct: 0 },
+      { type: "اختيار من متعدد", q: "حجم القروض وخدمات الدولة بينهما علاقة:", options: ["أ) طردية", "ب) عكسية", "ج) لا يوجد علاقة"], correct: 1 },
+      { type: "صح / خطأ", q: "لا يوجد فرق بين الضرائب والرسوم.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "لا يوجد فرق بين الاقتصاد العام والخاص.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "تعود الضرائب بمنفعة عامة والرسوم بمنفعة خاصة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "يمكن سداد القرض إذا تم فرض ضريبة فقط.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "يمكن سداد قرض ثم سداد قرض وزاد جزء من أصل القرض.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "القروض الداخلية أخطر اقتصادياً من الديون الخارجية.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "تمثل الغرامة مصدراً أساسياً من مصادر الإيرادات العامة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 }
+    ];
 
-    let currentMode = 'midterm';
-    let pendingMode = 'midterm';
-    let currentQuestions = [];
+    // 5. Chapter 1 (20 Qs: 10 T/F + 10 MCQ)
+    const ch1Questions = [
+      { type: "صح / خطأ", q: "العلوم الطبيعية تدرس ظواهر تختلف وتتغير من بلد لآخر ومن زمن لآخر.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "أركان الدولة الثلاثة الأساسية هي: الشعب، والإقليم، والسلطة ذات السيادة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "تتضمن الميزانية العمومية حسابات ختامية عن سنة فاتت وقد تحتوي على أرباح محتجزة تُرحّل للسنة القادمة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "يمكن ترحيل فائض الموازنة العامة من سنة مالية إلى سنة مالية أخرى.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "تُعد خدمات التعليم والصحة والقضاء والشرطة والدفاع من أمثلة الحاجات العامة التي لا تتجزأ.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "الأدوات الرئيسية للنظام المالي هي سعر الخصم وعمليات السوق المفتوحة ونسبة الاحتياطي القانوني.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "عندما يرفع البنك المركزي سعر الفائدة فإنه يشجع الأفراد على الإدخار في البنوك.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "يهدف الاقتصاد الخاص إلى خدمة المجتمع وتقليل الفوارق بين الطبقات دون هدف للربح.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "تمتلك الدولة في الاقتصاد العام سلطة سيادة مطلقة بالقانون.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "تطور دور الدولة بدءاً من الدولة الحارسة، ثم المتدخلة، ثم المنتجة، وصولاً إلى الدور الحديث للدولة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "اختيار من متعدد", q: "علم يعلّم الدولة كيفية جمع مواردها وتوجيهها لإشباع الحاجات العامة هو علم:", options: ["أ) المالية العامة", "ب) المحاسبة", "ج) الفيزياء", "د) الإحصاء"], correct: 0 },
+      { type: "اختيار من متعدد", q: "يتشابه ميزان المدفوعات وميزان المراجعة في المحاسبة في أنهما يتكونان من:", options: ["أ) إيرادات ومصروفات متوقعة", "ب) جانب دائن وجانب مدين", "ج) أرباح محتجزة", "د) ضرائب ورسوم"], correct: 1 },
+      { type: "اختيار من متعدد", q: "الجهة المسؤولة عن الإشراف على النظام النقدي والتحكم في المعروض النقدي هي:", options: ["أ) وزارة المالية", "ب) الجهاز المركزي للمحاسبات", "ج) البنك المركزي", "د) البرلمان"], correct: 2 },
+      { type: "اختيار من متعدد", q: "عندما يخفض البنك المركزي سعر الفائدة، فإن ذلك يشجع المستثمرين على:", options: ["أ) الإدخار في البنوك", "ب) الحصول على قروض والاستثمار", "ج) دفع ضرائب أقل", "د) تقليل الإنتاج"], correct: 1 },
+      { type: "اختيار من متعدد", q: "مكونات النظام المالي هي ثلاثة مكونات:", options: ["أ) علاقات، ومؤسسات، ووظيفية", "ب) إعداد، واعتماد، وتنفيذ", "ج) شعب، وإقليم، وسلطة", "د) ضرائب، ورسوم، وقروض"], correct: 0 },
+      { type: "اختيار من متعدد", q: "القواعد والنظم التي تحكم مراحل الموازنة من الإعداد حتى الرقابة تُسمى:", options: ["أ) المؤسسات", "ب) الوظيفية", "ج) العلاقات", "د) السيادة"], correct: 2 },
+      { type: "اختيار من متعدد", q: "إذا زاد الناتج المحلي لدولة من 400 مليار إلى 420 مليار دولار، فإن معدل النمو الاقتصادي هو:", options: ["أ) 2%", "ب) 5%", "ج) 10%", "د) 20%"], correct: 1 },
+      { type: "اختيار من متعدد", q: "أي مما يلي يُعد من أهداف النظام المالي؟", options: ["أ) تحقيق الاستقرار الاقتصادي", "ب) تعظيم أرباح الشركات", "ج) رفع أسعار الفائدة", "د) تقليل الحاجات العامة"], correct: 0 },
+      { type: "اختيار من متعدد", q: "القائم بالنشاط الاقتصادي في الاقتصاد العام هو:", options: ["أ) المستثمر الفرد", "ب) الشركة الخاصة", "ج) الدولة", "د) البنك التجاري"], correct: 2 },
+      { type: "اختيار من متعدد", q: "في مرحلة 'الدولة الحارسة' كان دور الدولة مقتصراً على:", options: ["أ) بناء المصانع", "ب) الأمن والجيش والقضاء فقط", "ج) إدارة الشركات الخاصة", "د) تصدير السلع"], correct: 1 }
+    ];
+
+    // 6. Chapter 2 (20 Qs: 10 T/F + 10 MCQ)
+    const ch2Questions = [
+      { type: "صح / خطأ", q: "الموازنة العامة هي وثيقة رسمية معتمدة من البرلمان تتوقع إيرادات ومصروفات الدولة لسنة قادمة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "يتم تقدير الموازنة النقدية بالعملة المحلية وتخص النشاط الحكومي فقط.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "تقوم وزارة المالية بإعداد وتقدير الموازنة العامة للدولة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "تعني قاعدة 'سنوية الموازنة' أن التقديرات تُعمل لمدة سنة واحدة قادمة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "قاعدة 'عدم تخصيص الموازنة' تعني ربط كل إيراد معين بمصروف معين بالضرورة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "تعني قاعدة 'توازن الموازنة' ضرورة أن تغطي الإيرادات المتوقعة النفقات المتوقعة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "تتكون إيرادات الموازنة الجارية من الضرائب، بينما تذهب نفقاتها لأجور ومرتبات الموظفين.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "الموازنة الرأسمالية هي التي تكشف العجز في الموازنة ومصادر تمويله.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "تمر الموازنة العامة بأربع مراحل بالترتيب: الإعداد، الاعتماد، التنفيذ، الرقابة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "الجهة المسؤولة عن مرحلة 'الرقابة' على تنفيذ الموازنة هي وزارة المالية.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "اختيار من متعدد", q: "الجهة التي تقوم بإعداد الموازنة النقدية للدولة هي:", options: ["أ) وزارة المالية", "ب) البنك المركزي", "ج) البرلمان", "د) الجهاز المركزي للمحاسبات"], correct: 1 },
+      { type: "اختيار من متعدد", q: "تغطي الموازنة النقدية:", options: ["أ) النشاط الحكومي فقط", "ب) النشاط الخاص فقط", "ج) الاقتصاد ككل (حكومي وخاص)", "د) الوزارات فقط"], correct: 2 },
+      { type: "اختيار من متعدد", q: "قاعدة تعني وجود موازنة واحدة فقط شاملة لكل أجهزة ووزارات الدولة:", options: ["أ) سنوية الموازنة", "ب) وحدة الموازنة", "ج) عدم تخصيص الموازنة", "د) توازن الموازنة"], correct: 1 },
+      { type: "اختيار من متعدد", q: "إدراج كل جنيه داخل وكل جنيه طالع في وثيقة واحدة يُعبر عن قاعدة:", options: ["أ) شمول وعمومية الموازنة", "ب) سنوية الموازنة", "ج) وحدة الموازنة", "د) توازن الموازنة"], correct: 0 },
+      { type: "اختيار من متعدد", q: "عدم توجيه حصيلة 'كارتة الطريق' لرصف نفس الطريق فقط يُطبق قاعدة:", options: ["أ) توازن الموازنة", "ب) سنوية الموازنة", "ج) عدم تخصيص الموازنة", "د) وحدة الموازنة"], correct: 2 },
+      { type: "اختيار من متعدد", q: "تختص بإيرادات ونفقات المشروعات الكبيرة والبنية الأساسية مثل الطرق ومحطات الكهرباء:", options: ["أ) الموازنة الجارية", "ب) الموازنة الرأسمالية", "ج) موازنة الخزينة", "د) الميزانية العمومية"], correct: 1 },
+      { type: "اختيار من متعدد", q: "يتم تغطية العجز في موازنة الخزينة عن طريق:", options: ["أ) أذون وسندات الخزينة أو طباعة النقود", "ب) إلغاء الضرائب", "ج) الميزانية العمومية", "د) تقليل المرتبات فقط"], correct: 0 },
+      { type: "اختيار من متعدد", q: "في أي مرحلة تُناقش مسودة الموازنة في البرلمان (مجلس النواب) وتُقر بقانون؟", options: ["أ) الإعداد", "ب) الاعتماد", "ج) التنفيذ", "د) الرقابة"], correct: 1 },
+      { type: "اختيار من متعدد", q: "تبدأ الوزارات بالصرف والتحصيل الفعلي للأموال في مرحلة:", options: ["أ) الإعداد", "ب) الاعتماد", "ج) التنفيذ", "د) الرقابة"], correct: 2 },
+      { type: "اختيار من متعدد", q: "الجهة التي تتأكد من أن الأموال صُرفت في مكانها الصحيح الذي وافق عليه البرلمان هي:", options: ["أ) الجهاز المركزي للمحاسبات", "ب) البنك المركزي", "ج) وزارة المالية", "د) مجلس الوزراء"], correct: 0 }
+    ];
+
+    // 7. Chapter 3 (20 Qs: 10 T/F + 10 MCQ)
+    const ch3Questions = [
+      { type: "صح / خطأ", q: "الإنفاق العام هو مجموع الأموال التي تدفعها الشخصية الاعتبارية (الدولة) لإشباع الحاجات العامة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "النفقات الحقيقية هي نفقات بدون مقابل مباشر مثل إعانات البطالة وتكافل وكرامة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "يُعد بناء المستشفيات من أمثلة النفقات الحقيقية التي يكون لها مقابل خدمة أو سلعة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "المرتبات والأمن تندرج ضمن النفقات الاجتماعية في التقسيم الوظيفي.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "التعليم والصحة تندرج ضمن النفقات الاجتماعية للإنفاق العام.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "النفقات الاقتصادية هي التي تُنفق على البنية الأساسية والطرق والمواصلات.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "النفقات العادية هي التي تحدث في حالات الطوارئ والكوارث والمشروعات الاستثمارية الكبرى.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "يؤثر الإنفاق العام على الاستهلاك بشكل مباشر وغير مباشر عبر مضاعف الاستهلاك.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "يؤدي الإنفاق العام إلى زيادات متتالية في الاستثمار عبر معجل الاستثمار.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "يُعد كل من 'أثر الدخل' و'أثر الإحلال' من الآثار الاقتصادية الكلية للإنفاق العام.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "اختيار من متعدد", q: "يتم تقسيم الإنفاق العام إلى ثلاثة تقسيمات رئيسية منها التقسيم حسب:", options: ["أ) التأثير على الدخل القومي", "ب) سعر الفائدة", "ج) عدد السكان", "د) العملة الأجنبية"], correct: 0 },
+      { type: "اختيار من متعدد", q: "إعانات البطالة وبرنامج 'تكافل وكرامة' تُعد من أمثلة:", options: ["أ) النفقات الحقيقية", "ب) النفقات التحويلية", "ج) النفقات الاستثمارية", "د) النفقات الإدارية"], correct: 1 },
+      { type: "اختيار من متعدد", q: "يندرج الإنفاق على الطرق والمواصلات ضمن:", options: ["أ) النفقات الإدارية", "ب) النفقات الاجتماعية", "ج) النفقات الاقتصادية", "د) النفقات التحويلية"], correct: 2 },
+      { type: "اختيار من متعدد", q: "النفقات التي تتكرر سنوياً بانتظام تُعرف بـ:", options: ["أ) النفقات العادية", "ب) النفقات غير العادية", "ج) النفقات الرأسمالية", "د) الإتاوات"], correct: 0 },
+      { type: "اختيار من متعدد", q: "تؤدي الزيادة في الإنفاق العام إلى زيادات متتالية في الاستهلاك من خلال:", options: ["أ) معجل الاستثمار", "ب) مضاعف الاستهلاك", "ج) سعر الخصم", "د) أثر الإحلال"], correct: 1 },
+      { type: "اختيار من متعدد", q: "تؤدي الزيادة في الإنفاق العام إلى زيادات متتالية في الاستثمار من خلال:", options: ["أ) معجل الاستثمار", "ب) مضاعف الاستهلاك", "ج) الضرائب المباشرة", "د) الاحتياطي القانوني"], correct: 0 },
+      { type: "اختيار من متعدد", q: "يتحدد أثر الإنفاق العام على سلوك المستهلك (الآثار الجزئية) من خلال:", options: ["أ) أثر الدخل وأثر الإحلال", "ب) معدل التضخم والفائدة", "ج) الضرائب والرسوم", "د) القروض والهبات"], correct: 0 },
+      { type: "اختيار من متعدد", q: "تقديم الدعم الحكومي للمنتجين يؤدي إلى:", options: ["أ) زيادة التكلفة", "ب) تقليل التكلفة وزيادة التنافسية", "ج) تقليل الصادرات", "د) ارتفاع الأسعار المحلية"], correct: 1 },
+      { type: "اختيار من متعدد", q: "زيادة تصدير السلع المدعومة تنعكس بالإيجاب على:", options: ["أ) عجز الموازنة", "ب) ميزان المدفوعات", "ج) معدل التضخم", "د) الديون الخارجية"], correct: 1 },
+      { type: "اختيار من متعدد", q: "يُعد التأثير على كل من الاستهلاك، والاستثمار، وتوزيع الدخل، والادخار من:", options: ["أ) الآثار الكلية للإنفاق العام", "ب) الآثار الجزئية للإنفاق العام", "ج) مراحل الموازنة", "د) مصادر الإيرادات"], correct: 0 }
+    ];
+
+    // 8. Chapter 4 (20 Qs: 10 T/F + 10 MCQ)
+    const ch4Questions = [
+      { type: "صح / خطأ", q: "الضرائب هي أهم مصدر من مصادر الإيرادات العامة، وهي اقتطاع مالي إجباري بالقانون بدون نفع خاص مباشر.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "الرسوم هي مبلغ نقدي يدفعه الفرد نظير خدمة ونفع خاص مثل استخراج رخصة أو جواز سفر.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "الإتاوة مبلغ يُدفع بشكل دوري ومتكرر كل عام مقابل خدمات عامة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "الدومين العام مثل الحدائق والشوارع هو المصدر الأساسي لإيرادات الدولة من أموال الدومين.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "تُستخدم الغرامات كعقوبات مالية لتنظيم سلوك الناس في المجتمع.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "للقروض العامة (الداخلية والخارجية) أثر إيجابي مستقبلي دائماً ولا تحمل أي عبء.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 1 },
+      { type: "صح / خطأ", q: "تُقسم الضرائب إلى ضرائب مباشرة وغير مباشرة، وضرائب على الدخل وعلى الثروة، ورسوم جمركية.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "تُعد 'نظرية التأمين' من النظريات الأربع المفسرة للضرائب.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "من أسس النظام الضريبي: العدالة الضريبية، الثبات، الوضوح، ووفرة الحصيلة.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "صح / خطأ", q: "من الآثار الاقتصادية للضرائب التحكم في استهلاك سلع معينة مثل زيادة الضريبة على السجائر.", options: ["أ) العبارة صحيحة", "ب) العبارة خاطئة"], correct: 0 },
+      { type: "اختيار من متعدد", q: "يبلغ عدد مصادر الإيرادات العامة المذكورة في المنهج:", options: ["أ) 4 مصادر", "ب) 5 مصادر", "ج) 7 مصادر", "د) 10 مصادر"], correct: 2 },
+      { type: "اختيار من متعدد", q: "المبلغ الذي تفرضه الدولة مرة واحدة على ملاك العقارات بسبب مشروع رفع من قيمة عقاراتهم هو:", options: ["أ) الضريبة", "ب) الرسم", "ج) الإتاوة", "د) الغرامة"], correct: 2 },
+      { type: "اختيار من متعدد", q: "استخراج جواز السفر أو رخصة القيادة يُعد مثالاً على دفع:", options: ["أ) ضريبة", "ب) رسم", "ج) إتاوة", "د) قرض عام"], correct: 1 },
+      { type: "اختيار من متعدد", q: "الشركات والمصانع التي تملكها الدولة وتدر دخلاً تُعرف بـ:", options: ["أ) الدومين العام", "ب) الدومين الخاص", "ج) المساعدات والهبات", "د) الرسوم الجمركية"], correct: 1 },
+      { type: "اختيار من متعدد", q: "الحدائق العامة والشوارع والميادين تندرج تحت:", options: ["أ) الدومين العام", "ب) الدومين الخاص", "ج) الضرائب المباشرة", "د) الإتاوات"], correct: 0 },
+      { type: "اختيار من متعدد", q: "تُعد التبرعات والمنح التي تحصل عليها الدولة من:", options: ["أ) الغرامات", "ب) المساعدات والهبات", "ج) الدومين الخاص", "د) الرسوم"], correct: 1 },
+      { type: "اختيار من متعدد", q: "أي مما يلي لا يُعد من النظريات الأربع المفسرة للضرائب؟", options: ["أ) نظرية المنفعة", "ب) نظرية التأمين", "ج) نظرية المقدرة على الدفع", "د) نظرية معجل الاستثمار"], correct: 3 },
+      { type: "اختيار من متعدد", q: "من أسس النظام الضريبي التي تضمن جمع أموال كافية للدولة:", options: ["أ) الوضوح", "ب) وفرة الحصيلة", "ج) الثبات", "د) الملائمة"], correct: 1 },
+      { type: "اختيار من متعدد", q: "تعمل الضرائب على تحقيق هدف اجتماعي هام من خلال:", options: ["أ) إعادة توزيع الدخل لصالح محدودي الدخل", "ب) زيادة الفوارق بين الطبقات", "ج) رفع أسعار السلع الأساسية", "د) إلغاء الاستثمار"], correct: 0 },
+      { type: "اختيار من متعدد", q: "زيادة الضريبة على السجائر تهدف اقتصادياً إلى:", options: ["أ) تشجيع استهلاكها", "ب) التحكم في استهلاك سلع معينة وتقليلها", "ج) تمويل الدومين العام", "د) زيادة القروض الخارجية"], correct: 1 }
+    ];
+
+    // All 8 Independent Quizzes Config
+    const QUIZZES = [
+      { id: 'midterm', title: 'الميدتيرم (الميت)', icon: '١', desc: 'أسئلة الميدتيرم (صح وخطأ + اختيار)', questions: midtermQuestions, minCert: 18 },
+      { id: 'quiz', title: 'الكويز', icon: '٢', desc: 'أسئلة الكويز للمفاهيم الأساسية', questions: quizQuestions, minCert: 18 },
+      { id: 'all', title: 'الاختبار الشامل (الميت + الكويز)', icon: '★', desc: 'مراجعة تجمع الميت والكويز معاً', questions: [...midtermQuestions, ...quizQuestions], minCert: 35 },
+      { id: 'lectures', title: 'أسئلة المحاضرات', icon: '📚', desc: 'الأسئلة المطروحة أثناء المحاضرات', questions: lecturesQuestions, minCert: 34 },
+      { id: 'ch1', title: 'الفصل الأول: مدخل إلى علم المالية العامة', icon: 'ف١', desc: '10 صح وخطأ + 10 اختيار من متعدد', questions: ch1Questions, minCert: 18 },
+      { id: 'ch2', title: 'الفصل الثاني: الموازنة العامة للدولة', icon: 'ف٢', desc: '10 صح وخطأ + 10 اختيار من متعدد', questions: ch2Questions, minCert: 18 },
+      { id: 'ch3', title: 'الفصل الثالث: الإنفاق العام وآثاره الاقتصادية', icon: 'ف٣', desc: '10 صح وخطأ + 10 اختيار من متعدد', questions: ch3Questions, minCert: 18 },
+      { id: 'ch4', title: 'الفصل الرابع: الإيرادات العامة والضرائب', icon: 'ف٤', desc: '10 صح وخطأ + 10 اختيار من متعدد', questions: ch4Questions, minCert: 18 }
+    ];
+
+    // ==================== STATE & STORAGE ====================
+    const ATTEMPTS_KEY = 'pf_attempts_8_v1';
+    const NAME_KEY = 'pf_student_name_v1';
+
+    let activeQuiz = null;
+    let pendingQuizId = null;
     let currentIndex = 0;
     let userAnswers = [];
-
-    // Timer state
     let timerInterval = null;
     let elapsedSeconds = 0;
 
-    // Certificate data cache
-    let lastCertData = { name: '', examTitle: '', score: 0, total: 20, timeStr: '00:00', dateStr: '' };
+    function getAttempts() {
+      try {
+        return JSON.parse(localStorage.getItem(ATTEMPTS_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
 
-    // ===== INIT =====
-    window.addEventListener('DOMContentLoaded', () => {
-      updateAttemptsUI();
-    });
-
-    function saveStudentName(val) {
-      localStorage.setItem(STORAGE_KEY_NAME, val.trim());
+    function incrementAttempt(quizId) {
+      const a = getAttempts();
+      a[quizId] = (a[quizId] || 0) + 1;
+      localStorage.setItem(ATTEMPTS_KEY, JSON.stringify(a));
+      return a[quizId];
     }
 
     function getStudentName() {
-      const saved = (localStorage.getItem(STORAGE_KEY_NAME) || '').trim();
-      return saved || 'رحمه ايمن';
+      return (localStorage.getItem(NAME_KEY) || '').trim() || 'رحمه ايمن';
     }
 
-    function getAttempts() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_ATTEMPTS);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      return { midterm: 0, quiz: 0, all: 0 };
-    }
-
-    function incrementAttempt(mode) {
-      const attempts = getAttempts();
-      attempts[mode] = (attempts[mode] || 0) + 1;
-      localStorage.setItem(STORAGE_KEY_ATTEMPTS, JSON.stringify(attempts));
-      updateAttemptsUI();
-      return attempts[mode];
-    }
-
-    function updateAttemptsUI() {
-      const a = getAttempts();
-      const total = (a.midterm || 0) + (a.quiz || 0) + (a.all || 0);
-      document.getElementById('attempts-midterm').textContent = `المحاولات: ${a.midterm || 0}`;
-      document.getElementById('attempts-quiz').textContent = `المحاولات: ${a.quiz || 0}`;
-      document.getElementById('attempts-all').textContent = `المحاولات: ${a.all || 0}`;
-      document.getElementById('total-attempts-badge').textContent = `🏆 إجمالي مرات المحاولة: ${total}`;
-    }
-
-    // ===== TIMER FUNCTIONS =====
     function formatTime(sec) {
       const m = String(Math.floor(sec / 60)).padStart(2, '0');
       const s = String(sec % 60).padStart(2, '0');
       return `${m}:${s}`;
     }
 
+    // ==================== RENDER HOME CARDS ====================
+    function renderHomeCards() {
+      const attempts = getAttempts();
+      const grid = document.getElementById('cards-grid');
+      grid.innerHTML = '';
+
+      let totalAttempts = 0;
+      QUIZZES.forEach(q => {
+        const count = attempts[q.id] || 0;
+        totalAttempts += count;
+
+        const card = document.createElement('div');
+        card.className = 'bg-white border-2 border-slate-200 hover:border-royal rounded-2xl p-5 flex flex-col items-center text-center shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-200 cursor-pointer';
+        card.onclick = () => openNameModal(q.id);
+
+        card.innerHTML = `
+          <div class="w-14 h-14 rounded-2xl bg-blue-50 text-royal flex items-center justify-center text-xl font-extrabold mb-3">${q.icon}</div>
+          <h3 class="text-navy font-extrabold text-base mb-2 leading-snug min-h-[44px] flex items-center justify-center">${q.title}</h3>
+          <div class="flex flex-wrap justify-center gap-1.5 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-royal font-bold text-xs">${q.questions.length} سؤالاً</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs">المحاولات: ${count}</span>
+          </div>
+          <p class="text-slate-500 text-xs mb-3">${q.desc}</p>
+          <span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-700 font-bold text-[11px] mb-4">🎖️ الشهادة من ${q.minCert} / ${q.questions.length}</span>
+          <div class="mt-auto w-full py-2.5 rounded-xl bg-navy hover:bg-royal text-white font-bold text-sm transition">ابدأ الاختبار</div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.getElementById('total-attempts-badge').textContent = `🏆 إجمالي مرات المحاولة: ${totalAttempts}`;
+    }
+
+    // ==================== NAVIGATION & SCREENS ====================
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      stopTimer();
+      renderHomeCards();
+      showScreen('home-screen');
+    }
+
+    function exitToHome() {
+      stopTimer();
+      goHome();
+    }
+
+    // ==================== NAME MODAL ====================
+    function openNameModal(quizId) {
+      pendingQuizId = quizId;
+      const modal = document.getElementById('name-modal');
+      const input = document.getElementById('modal-student-input');
+      const err = document.getElementById('modal-error');
+      input.value = localStorage.getItem(NAME_KEY) || '';
+      err.classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 100);
+    }
+
+    function closeNameModal() {
+      const modal = document.getElementById('name-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmNameAndStart() {
+      const input = document.getElementById('modal-student-input');
+      const err = document.getElementById('modal-error');
+      const name = input.value.trim();
+      if (!name) {
+        err.classList.remove('hidden');
+        input.focus();
+        return;
+      }
+      localStorage.setItem(NAME_KEY, name);
+      closeNameModal();
+      startQuiz(pendingQuizId);
+    }
+
+    // ==================== QUIZ ENGINE ====================
     function startTimer() {
       stopTimer();
       elapsedSeconds = 0;
-      document.getElementById('timer-display').textContent = `⏱ 00:00`;
+      document.getElementById('timer-display').textContent = '⏱ 00:00';
       timerInterval = setInterval(() => {
         elapsedSeconds++;
         document.getElementById('timer-display').textContent = `⏱ ${formatTime(elapsedSeconds)}`;
@@ -1429,138 +715,60 @@
       }
     }
 
-    // ===== NAVIGATION =====
-    function showScreen(id) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // ===== NAME MODAL LOGIC =====
-    function openNameModal(mode) {
-      pendingMode = mode;
-      const modal = document.getElementById('name-modal');
-      const input = document.getElementById('modal-student-input');
-      const err = document.getElementById('modal-error');
-      const saved = (localStorage.getItem(STORAGE_KEY_NAME) || '').trim();
-      input.value = saved;
-      err.classList.remove('show');
-      modal.classList.add('show');
-      setTimeout(() => input.focus(), 100);
-    }
-
-    function closeNameModal() {
-      document.getElementById('name-modal').classList.remove('show');
-    }
-
-    function handleModalOverlayClick(e) {
-      if (e.target.id === 'name-modal') closeNameModal();
-    }
-
-    function confirmNameAndStart() {
-      const input = document.getElementById('modal-student-input');
-      const err = document.getElementById('modal-error');
-      const name = input.value.trim();
-      if (!name) {
-        err.classList.add('show');
-        input.focus();
-        return;
-      }
-      err.classList.remove('show');
-      saveStudentName(name);
-      closeNameModal();
-      startQuiz(pendingMode);
-    }
-
-    function startQuiz(mode) {
-      currentMode = mode;
-      if (mode === 'midterm') {
-        currentQuestions = [...midtermQuestions];
-        document.getElementById('section-label').textContent = 'اختبار الميت';
-      } else if (mode === 'quiz') {
-        currentQuestions = [...quizQuestions];
-        document.getElementById('section-label').textContent = 'اختبار الكويز';
-      } else {
-        currentQuestions = [...midtermQuestions, ...quizQuestions];
-        document.getElementById('section-label').textContent = 'الاختبار الشامل';
-      }
-
+    function startQuiz(quizId) {
+      activeQuiz = QUIZZES.find(q => q.id === quizId);
       currentIndex = 0;
-      userAnswers = new Array(currentQuestions.length).fill(null);
+      userAnswers = new Array(activeQuiz.questions.length).fill(null);
 
+      document.getElementById('quiz-title-badge').textContent = activeQuiz.title;
       startTimer();
       renderQuestion();
       showScreen('quiz-screen');
     }
 
     function restartQuiz() {
-      startQuiz(currentMode);
+      if (activeQuiz) startQuiz(activeQuiz.id);
     }
 
-    function confirmExitHome() {
-      stopTimer();
-      goHome();
-    }
-
-    function goHome() {
-      stopTimer();
-      updateAttemptsUI();
-      showScreen('home-screen');
-    }
-
-    // ===== SINGLE QUESTION RENDER =====
     function renderQuestion() {
-      const qObj = currentQuestions[currentIndex];
-      const total = currentQuestions.length;
+      const qObj = activeQuiz.questions[currentIndex];
+      const total = activeQuiz.questions.length;
       const selected = userAnswers[currentIndex];
-
-      const card = document.getElementById('question-card');
-      card.style.animation = 'none';
-      void card.offsetWidth;
-      card.style.animation = 'popIn 0.25s ease';
 
       document.getElementById('question-counter').textContent = `السؤال ${currentIndex + 1} من ${total}`;
       document.getElementById('q-number').textContent = `سؤال ${currentIndex + 1}`;
-      document.getElementById('q-section-tag').textContent = qObj.section;
+      document.getElementById('q-type-tag').textContent = qObj.type;
       document.getElementById('q-text').textContent = qObj.q;
 
       const pct = ((currentIndex + 1) / total) * 100;
       document.getElementById('progress-fill').style.width = `${pct}%`;
 
-      const optionsList = document.getElementById('options-list');
-      optionsList.innerHTML = '';
+      const list = document.getElementById('options-list');
+      list.innerHTML = '';
 
-      const feedbackBox = document.getElementById('feedback-box');
-      feedbackBox.className = 'feedback-box';
-      feedbackBox.textContent = '';
-
+      // Neutral navy selection ONLY — NO live/instant feedback
       qObj.options.forEach((optText, idx) => {
+        const isSelected = selected === idx;
         const btn = document.createElement('button');
-        btn.className = 'option-btn';
-        btn.innerHTML = `<span>${optText}</span><span></span>`;
-
-        if (selected === idx) {
-          btn.classList.add('selected');
-          btn.lastElementChild.textContent = '●';
-        }
-
-        btn.onclick = () => selectOption(idx);
-        optionsList.appendChild(btn);
+        btn.className = isSelected
+          ? 'w-full text-right px-5 py-4 rounded-2xl border-2 border-royal bg-blue-50 text-navy font-bold flex items-center justify-between transition'
+          : 'w-full text-right px-5 py-4 rounded-2xl border-2 border-slate-200 hover:border-royal bg-white text-slate-800 font-semibold flex items-center justify-between transition';
+        btn.innerHTML = `<span>${optText}</span><span class="text-royal text-lg">${isSelected ? '●' : ''}</span>`;
+        btn.onclick = () => {
+          userAnswers[currentIndex] = idx;
+          renderQuestion();
+        };
+        list.appendChild(btn);
       });
 
       document.getElementById('prev-btn').disabled = currentIndex === 0;
       const isLast = currentIndex === total - 1;
-      document.getElementById('next-btn').style.display = isLast ? 'none' : 'inline-flex';
-      document.getElementById('finish-btn').style.display = isLast ? 'inline-flex' : 'none';
-    }
-
-    function selectOption(optionIndex) {
-      userAnswers[currentIndex] = optionIndex;
-      renderQuestion();
+      document.getElementById('next-btn').classList.toggle('hidden', isLast);
+      document.getElementById('finish-btn').classList.toggle('hidden', !isLast);
     }
 
     function nextQuestion() {
-      if (currentIndex < currentQuestions.length - 1) {
+      if (currentIndex < activeQuiz.questions.length - 1) {
         currentIndex++;
         renderQuestion();
       }
@@ -1573,291 +781,122 @@
       }
     }
 
-    // ===== RESULTS & CERTIFICATE LOGIC =====
+    // ==================== RESULTS & CERTIFICATE ====================
     function finishQuiz() {
       stopTimer();
       const timeStr = formatTime(elapsedSeconds);
-      const attemptCount = incrementAttempt(currentMode);
+      const attemptCount = incrementAttempt(activeQuiz.id);
 
-      const total = currentQuestions.length;
+      const total = activeQuiz.questions.length;
       let correct = 0;
       let wrong = 0;
-
-      currentQuestions.forEach((q, idx) => {
-        if (userAnswers[idx] === q.correct) correct++;
+      activeQuiz.questions.forEach((q, i) => {
+        if (userAnswers[i] === q.correct) correct++;
         else wrong++;
       });
 
       const percent = Math.round((correct / total) * 100);
-      const requiredScore = currentMode === 'all' ? 35 : 18;
-      const earnedCert = correct >= requiredScore;
+      const earnedCert = correct >= activeQuiz.minCert;
+      const studentName = getStudentName();
 
       document.getElementById('final-score').textContent = `${correct} / ${total}`;
       document.getElementById('final-percent').textContent = `${percent}%`;
       document.getElementById('stat-time').textContent = `⏱ الزمن: ${timeStr}`;
-      document.getElementById('stat-attempts').textContent = `🔁 عدد مرات المحاولة: ${attemptCount}`;
+      document.getElementById('stat-attempts').textContent = `🔁 المحاولات: ${attemptCount}`;
       document.getElementById('stat-correct').textContent = `✓ صحيحة: ${correct}`;
       document.getElementById('stat-wrong').textContent = `✕ خاطئة: ${wrong}`;
+      document.getElementById('final-student-display').textContent = `👤 الطالب/ة: ${studentName} — ${activeQuiz.title}`;
 
       let grade = 'تحتاج لمراجعة بسيطة 💪';
-      let subtitle = 'لا تقلق، أعد المحاولة بعد مراجعة الإجابات وستصل للعلامة الكاملة!';
-      if (percent >= 90) {
-        grade = 'ممتاز! 🎉';
-        subtitle = 'أداء رائع ومميز جداً، استمر بهذا التفوق!';
-      } else if (percent >= 75) {
-        grade = 'جيد جداً! 👏';
-        subtitle = 'نتيجة ممتازة، خطوة بسيطة وتصل للعلامة الكاملة.';
-      } else if (percent >= 60) {
-        grade = 'جيد 👍';
-        subtitle = 'مستوى جيد، راجع الأسئلة الخاطئة لتثبيت المعلومة.';
-      }
+      let sub = 'راجع الإجابات بالأسفل وأعد المحاولة للوصول للدرجة الكاملة.';
+      if (percent >= 90) { grade = 'ممتاز! 🎉'; sub = 'أداء رائع ومميز جداً، استمر بهذا التفوق!'; }
+      else if (percent >= 75) { grade = 'جيد جداً! 👏'; sub = 'نتيجة ممتازة، خطوة بسيطة وتصل للدرجة الكاملة.'; }
+      else if (percent >= 60) { grade = 'جيد 👍'; sub = 'مستوى جيد، راجع الأسئلة الخاطئة لتثبيت المعلومة.'; }
 
       document.getElementById('final-grade').textContent = grade;
-      document.getElementById('final-subtitle').textContent = subtitle;
-      document.getElementById('final-student-display').textContent = `👤 الطالب/ة: ${getStudentName()}`;
+      document.getElementById('final-subtitle').textContent = sub;
 
       const banner = document.getElementById('cert-status-banner');
-      const showCertBtn = document.getElementById('show-cert-btn');
-      const certWrapper = document.getElementById('cert-wrapper');
+      const certBtn = document.getElementById('show-cert-btn');
+      const certWrap = document.getElementById('cert-wrapper');
 
       if (earnedCert) {
-        banner.className = 'cert-status-banner earned';
+        banner.className = 'rounded-2xl p-4 text-center font-bold mb-6 shadow-sm bg-amber-50 border-2 border-amber-400 text-amber-900';
         banner.textContent = `🎉 مبروك! لقد استحققت شهادة التقدير بحصولك على ${correct} من ${total}!`;
-        showCertBtn.style.display = 'inline-flex';
-        populateCertificate(correct, total, timeStr);
-        certWrapper.classList.add('show');
+        certBtn.classList.remove('hidden');
+
+        const dateStr = new Date().toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
+        document.getElementById('cert-student-name').textContent = studentName;
+        document.getElementById('cert-details').textContent = `وذلك لاجتياز اختبار (${activeQuiz.title}) بدرجة ${correct} من ${total} في زمن ${timeStr}`;
+        document.getElementById('cert-date').textContent = dateStr;
+        certWrap.classList.remove('hidden');
       } else {
-        const needed = requiredScore - correct;
-        banner.className = 'cert-status-banner not-earned';
-        banner.textContent = `تبقى لك ${needed} ${needed === 1 ? 'درجة' : 'درجات'} فقط للحصول على شهادة التقدير (المطلوب: ${requiredScore} من ${total}).`;
-        showCertBtn.style.display = 'none';
-        certWrapper.classList.remove('show');
+        const needed = activeQuiz.minCert - correct;
+        banner.className = 'rounded-2xl p-4 text-center font-bold mb-6 shadow-sm bg-white border border-slate-200 text-slate-600';
+        banner.textContent = `تبقى لك ${needed} ${needed === 1 ? 'درجة' : 'درجات'} فقط للحصول على شهادة التقدير (المطلوب: ${activeQuiz.minCert} من ${total}).`;
+        certBtn.classList.add('hidden');
+        certWrap.classList.add('hidden');
       }
 
-      document.getElementById('review-container').classList.remove('show');
       buildReviewList();
+      document.getElementById('review-container').classList.add('hidden');
       showScreen('results-screen');
-    }
-
-    function populateCertificate(score, total, timeStr) {
-      const name = getStudentName();
-      const modeMap = {
-        midterm: 'الميت - مبادئ المالية العامة',
-        quiz: 'الكويز - مبادئ المالية العامة',
-        all: 'الاختبار الشامل - مبادئ المالية العامة'
-      };
-      const examTitle = modeMap[currentMode] || 'مبادئ المالية العامة';
-      const dateStr = new Date().toLocaleDateString('ar-EG', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-      });
-
-      document.getElementById('cert-student-name').textContent = name;
-      document.getElementById('cert-details').textContent = `وذلك لاجتياز اختبار (${examTitle}) بدرجة ${score} من ${total} في زمن ${timeStr}`;
-      document.getElementById('cert-date').textContent = dateStr;
-
-      lastCertData = { name, examTitle, score, total, timeStr, dateStr };
     }
 
     function toggleCertificate() {
       const wrap = document.getElementById('cert-wrapper');
-      wrap.classList.toggle('show');
-      if (wrap.classList.contains('show')) {
-        wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      wrap.classList.toggle('hidden');
+      if (!wrap.classList.contains('hidden')) wrap.scrollIntoView({ behavior: 'smooth' });
     }
 
     function printCertificate() {
       window.print();
     }
 
-    // ===== DOWNLOAD CERTIFICATE AS PNG (CANVAS) =====
-    function downloadCertificatePNG() {
-      const canvas = document.createElement('canvas');
-      canvas.width = 1200;
-      canvas.height = 800;
-      const ctx = canvas.getContext('2d');
-
-      // Outer border background (#8DAAC8)
-      ctx.fillStyle = '#8DAAC8';
-      ctx.fillRect(0, 0, 1200, 800);
-
-      // Inner white canvas
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(28, 28, 1144, 744);
-
-      // Inner subtle border
-      ctx.strokeStyle = 'rgba(141,170,200,0.6)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(42, 42, 1116, 716);
-
-      // Subtle wavy lines
-      ctx.strokeStyle = '#E2E8F0';
-      ctx.lineWidth = 1.5;
-      for (let i = 0; i < 8; i++) {
-        ctx.beginPath();
-        const y = 100 + i * 85;
-        ctx.moveTo(28, y);
-        ctx.bezierCurveTo(320, y - 55, 780, y + 65, 1172, y - 20);
-        ctx.stroke();
+    async function downloadCertificatePNG() {
+      const target = document.getElementById('certificate-printable');
+      try {
+        const canvas = await html2canvas(target, { scale: 2, useCORS: true, backgroundColor: '#8DAAC8' });
+        const link = document.createElement('a');
+        link.download = `شهادة_تقدير_${getStudentName().replace(/\s+/g, '_')}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      } catch (err) {
+        printCertificate();
       }
-
-      // Corner lines
-      const drawCorner = (x, y, sx, sy) => {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.scale(sx, sy);
-        ctx.strokeStyle = '#5D82A8';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(0, 110); ctx.lineTo(0, 0); ctx.lineTo(110, 0);
-        ctx.stroke();
-        ctx.strokeStyle = '#8DAAC8';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(10, 85); ctx.lineTo(10, 10); ctx.lineTo(85, 10);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(10, 48); ctx.quadraticCurveTo(48, 48, 48, 10);
-        ctx.stroke();
-        ctx.fillStyle = '#5D82A8';
-        ctx.beginPath(); ctx.ellipse(30, 30, 5, 11, -Math.PI / 4, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
-      };
-      drawCorner(42, 42, 1, 1);
-      drawCorner(1158, 42, -1, 1);
-      drawCorner(42, 758, 1, -1);
-      drawCorner(1158, 758, -1, -1);
-
-      ctx.direction = 'rtl';
-      ctx.textAlign = 'center';
-
-      // Title lines & Title
-      ctx.strokeStyle = '#5D82A8';
-      ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(390, 130); ctx.lineTo(810, 130); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(390, 225); ctx.lineTo(810, 225); ctx.stroke();
-
-      ctx.fillStyle = '#2C3E50';
-      ctx.font = 'bold 64px Cairo, Tajawal, sans-serif';
-      ctx.fillText('شهادة تقدير', 600, 198);
-
-      // Presents text
-      ctx.fillStyle = '#4A5568';
-      ctx.font = 'bold 28px Cairo, Tajawal, sans-serif';
-      ctx.fillText('تقدم هذه الشهادة إلى', 600, 290);
-
-      // Student Name
-      ctx.fillStyle = '#5D82A8';
-      ctx.font = 'bold 52px Cairo, Tajawal, sans-serif';
-      ctx.fillText(lastCertData.name, 600, 368);
-
-      ctx.strokeStyle = '#CBD5E1';
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(410, 390); ctx.lineTo(790, 390); ctx.stroke();
-
-      // Congrats text
-      ctx.fillStyle = '#334155';
-      ctx.font = 'bold 25px Cairo, Tajawal, sans-serif';
-      ctx.fillText('تهانينا لك على مستواك الرائع مع الشكر والتقدير', 600, 445);
-      ctx.fillText('وأطيب الأمنيات لك بالمزيد من النجاح والتوفيق.', 600, 485);
-
-      // Details text
-      ctx.fillStyle = '#2C3E50';
-      ctx.font = 'bold 23px Cairo, Tajawal, sans-serif';
-      ctx.fillText(
-        `وذلك لاجتياز اختبار (${lastCertData.examTitle}) بدرجة ${lastCertData.score} من ${lastCertData.total} في زمن ${lastCertData.timeStr}`,
-        600,
-        540
-      );
-
-      // Gold Seal
-      const grad = ctx.createRadialGradient(580, 620, 10, 600, 645, 58);
-      grad.addColorStop(0, '#FCE89D');
-      grad.addColorStop(0.5, '#D4AF37');
-      grad.addColorStop(1, '#8A6500');
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(600, 645, 55, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,0.5)';
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.arc(600, 645, 45, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // Date (Right side)
-      ctx.fillStyle = '#2C3E50';
-      ctx.font = 'bold 24px Cairo, Tajawal, sans-serif';
-      ctx.fillText(lastCertData.dateStr, 930, 640);
-      ctx.strokeStyle = '#475569';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([5, 5]);
-      ctx.beginPath(); ctx.moveTo(810, 655); ctx.lineTo(1050, 655); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillText('التاريخ', 930, 695);
-
-      // Signature (Left side)
-      ctx.direction = 'ltr';
-      ctx.fillStyle = '#0A192F';
-      ctx.font = 'italic bold 26px Cairo, sans-serif';
-      ctx.fillText('Eng Rahma ayman', 270, 640);
-      ctx.setLineDash([5, 5]);
-      ctx.beginPath(); ctx.moveTo(150, 655); ctx.lineTo(390, 655); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.direction = 'rtl';
-      ctx.fillStyle = '#2C3E50';
-      ctx.font = 'bold 24px Cairo, Tajawal, sans-serif';
-      ctx.fillText('الإمضاء', 270, 695);
-
-      // Trigger download
-      const link = document.createElement('a');
-      link.download = `شهادة_تقدير_${lastCertData.name.replace(/\s+/g, '_')}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
     }
 
-    // ===== REVIEW LIST =====
     function buildReviewList() {
+      document.getElementById('review-mode-tag').textContent = activeQuiz.title;
       const list = document.getElementById('review-list');
       list.innerHTML = '';
 
-      const modeNames = {
-        midterm: 'الميت (20 سؤالاً)',
-        quiz: 'الكويز (20 سؤالاً)',
-        all: 'شامل (40 سؤالاً)'
-      };
-      document.getElementById('review-mode-tag').textContent = modeNames[currentMode];
-
-      currentQuestions.forEach((q, idx) => {
+      activeQuiz.questions.forEach((q, idx) => {
         const ans = userAnswers[idx];
         const isCorrect = ans === q.correct;
-
-        const item = document.createElement('div');
-        item.className = `review-item ${isCorrect ? 'is-correct' : 'is-wrong'}`;
-
         const userText = ans !== null ? q.options[ans] : 'لم تتم الإجابة';
-        const userClass = isCorrect ? 'text-success' : (ans === null ? 'text-muted' : 'text-danger');
 
-        item.innerHTML = `
-          <div class="review-q">${idx + 1}. ${q.q}</div>
-          <div class="review-ans ${userClass}">
+        const div = document.createElement('div');
+        div.className = `p-4 rounded-2xl border bg-slate-50 border-r-4 ${isCorrect ? 'border-slate-200 border-r-emerald-500' : 'border-slate-200 border-r-red-500'}`;
+        div.innerHTML = `
+          <div class="font-bold text-navy mb-2">${idx + 1}. ${q.q}</div>
+          <div class="text-sm font-bold ${isCorrect ? 'text-emerald-700' : (ans === null ? 'text-slate-500' : 'text-red-600')}">
             إجابتك: ${userText} ${isCorrect ? '✓' : '✕'}
           </div>
-          ${!isCorrect ? `<div class="review-ans text-success">الإجابة الصحيحة: ${q.options[q.correct]}</div>` : ''}
+          ${!isCorrect ? `<div class="text-sm font-bold text-emerald-700 mt-1">الإجابة الصحيحة: ${q.options[q.correct]}</div>` : ''}
         `;
-        list.appendChild(item);
+        list.appendChild(div);
       });
     }
 
     function toggleReview() {
       const box = document.getElementById('review-container');
-      box.classList.toggle('show');
-      if (box.classList.contains('show')) {
-        box.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) box.scrollIntoView({ behavior: 'smooth' });
     }
+
+    // Initialize Home Screen
+    renderHomeCards();
   </script>
 </body>
 </html>
