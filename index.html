@@ -586,14 +586,14 @@
 
     // All 8 Independent Quizzes Config
     const QUIZZES = [
-      { id: 'midterm', title: 'الميدتيرم (الميت)', icon: '١', desc: 'أسئلة الميدتيرم (صح وخطأ + اختيار)', questions: midtermQuestions, minCert: 18 },
-      { id: 'quiz', title: 'الكويز', icon: '٢', desc: 'أسئلة الكويز للمفاهيم الأساسية', questions: quizQuestions, minCert: 18 },
-      { id: 'all', title: 'الاختبار الشامل (الميت + الكويز + المحاضرات)', icon: '★', desc: 'مراجعة تجمع الميت والكويز و36 سؤال محاضرات', questions: [...midtermQuestions, ...quizQuestions, ...lecturesQuestions], minCert: 71 },
-      { id: 'lectures', title: 'أسئلة المحاضرات', icon: '📚', desc: 'الأسئلة المطروحة أثناء المحاضرات', questions: lecturesQuestions, minCert: 34 },
-      { id: 'ch1', title: 'الفصل الأول: مدخل إلى علم المالية العامة', icon: 'ف١', desc: '10 صح وخطأ + 10 اختيار من متعدد', questions: ch1Questions, minCert: 18 },
-      { id: 'ch2', title: 'الفصل الثاني: الموازنة العامة للدولة', icon: 'ف٢', desc: '10 صح وخطأ + 10 اختيار من متعدد', questions: ch2Questions, minCert: 18 },
-      { id: 'ch3', title: 'الفصل الثالث: الإنفاق العام وآثاره الاقتصادية', icon: 'ف٣', desc: '10 صح وخطأ + 10 اختيار من متعدد', questions: ch3Questions, minCert: 18 },
-      { id: 'ch4', title: 'الفصل الرابع: الإيرادات العامة والضرائب', icon: 'ف٤', desc: '10 صح وخطأ + 10 اختيار من متعدد', questions: ch4Questions, minCert: 18 }
+      { id: 'midterm', title: 'الميدتيرم (الميت)', icon: '١', desc: 'أسئلة الميدتيرم (صح وخطأ + اختيار)', questions: midtermQuestions, maxMistakes: 2 },
+      { id: 'quiz', title: 'الكويز', icon: '٢', desc: 'أسئلة الكويز للمفاهيم الأساسية', questions: quizQuestions, maxMistakes: 2 },
+      { id: 'all', title: 'الاختبار الشامل (الميت + الكويز + المحاضرات)', icon: '★', desc: 'مراجعة تجمع الميت والكويز و36 سؤال محاضرات', questions: [...midtermQuestions, ...quizQuestions, ...lecturesQuestions], maxMistakes: 6 },
+      { id: 'lectures', title: 'أسئلة المحاضرات', icon: '📚', desc: 'الأسئلة المطروحة أثناء المحاضرات', questions: lecturesQuestions, maxMistakes: 6 },
+      { id: 'ch1', title: 'الفصل الأول: مدخل إلى علم المالية العامة', icon: 'ف١', desc: '10 صح وخطأ + 10 اختيار من متعدد', questions: ch1Questions, maxMistakes: 2 },
+      { id: 'ch2', title: 'الفصل الثاني: الموازنة العامة للدولة', icon: 'ف٢', desc: '10 صح وخطأ + 10 اختيار من متعدد', questions: ch2Questions, maxMistakes: 2 },
+      { id: 'ch3', title: 'الفصل الثالث: الإنفاق العام وآثاره الاقتصادية', icon: 'ف٣', desc: '10 صح وخطأ + 10 اختيار من متعدد', questions: ch3Questions, maxMistakes: 2 },
+      { id: 'ch4', title: 'الفصل الرابع: الإيرادات العامة والضرائب', icon: 'ف٤', desc: '10 صح وخطأ + 10 اختيار من متعدد', questions: ch4Questions, maxMistakes: 2 }
     ];
 
     // ==================== STATE & STORAGE ====================
@@ -646,17 +646,19 @@
         const card = document.createElement('div');
         card.className = 'bg-white border-2 border-slate-200 hover:border-royal rounded-2xl p-5 flex flex-col items-center text-center shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-200 cursor-pointer';
         card.onclick = () => openNameModal(q.id);
-        const minCertScore = q.questions.length - q.maxMistakes;
+        const totalQ = Number(q.questions.length) || 0;
+        const maxM = Number(q.maxMistakes) || 2;
+        const minCertScore = Math.max(0, totalQ - maxM);
 
         card.innerHTML = `
           <div class="w-14 h-14 rounded-2xl bg-blue-50 text-royal flex items-center justify-center text-xl font-extrabold mb-3">${q.icon}</div>
           <h3 class="text-navy font-extrabold text-base mb-2 leading-snug min-h-[44px] flex items-center justify-center">${q.title}</h3>
           <div class="flex flex-wrap justify-center gap-1.5 mb-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-royal font-bold text-xs">${q.questions.length} سؤالاً</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-royal font-bold text-xs">${totalQ} سؤالاً</span>
             <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs">المحاولات: ${count}</span>
           </div>
           <p class="text-slate-500 text-xs mb-3">${q.desc}</p>
-          <span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-700 font-bold text-[11px] mb-4">🎖️ الشهادة من ${minCertScore} / ${q.questions.length}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-700 font-bold text-[11px] mb-4">🎖️ الشهادة من ${minCertScore} / ${totalQ}</span>
           <div class="mt-auto w-full py-2.5 rounded-xl bg-navy hover:bg-royal text-white font-bold text-sm transition">ابدأ الاختبار</div>
         `;
         grid.appendChild(card);
@@ -832,38 +834,46 @@
       }
     }
 
+    function nextQuestion() {
+      if (currentIndex < activeQuiz.questions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    }
+
     // ==================== RESULTS & CERTIFICATE ====================
     function finishQuiz() {
       stopTimer();
       const timeStr = formatTime(elapsedSeconds);
       const attemptCount = incrementAttempt(activeQuiz.id);
 
-      const total = activeQuiz.questions.length;
-      let correct = 0;
-      let wrong = 0;
+      const totalQuestions = Number(activeQuiz.questions.length) || 0;
+      let correctCount = 0;
+      let wrongCount = 0;
       activeQuiz.questions.forEach((q, i) => {
-        if (userAnswers[i] === q.correct) correct++;
-        else wrong++;
+        if (userAnswers[i] === q.correct) correctCount++;
+        else wrongCount++;
       });
 
-      const percent = Math.round((correct / total) * 100);
-      const minCertScore = total - activeQuiz.maxMistakes;
-      const earnedCert = (total - correct) <= activeQuiz.maxMistakes;
+      const percentage = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
+      const maxMistakes = Number(activeQuiz.maxMistakes) || 2;
+      const minCertScore = Math.max(0, totalQuestions - maxMistakes);
+      const earnedCert = (totalQuestions - correctCount) <= maxMistakes;
       const studentName = getStudentName();
 
-      document.getElementById('final-score').textContent = `${correct} / ${total}`;
-      document.getElementById('final-percent').textContent = `${percent}%`;
+      document.getElementById('final-score').textContent = `${correctCount} / ${totalQuestions}`;
+      document.getElementById('final-percent').textContent = `${percentage}%`;
       document.getElementById('stat-time').textContent = `⏱ الزمن: ${timeStr}`;
       document.getElementById('stat-attempts').textContent = `🔁 المحاولات: ${attemptCount}`;
-      document.getElementById('stat-correct').textContent = `✓ صحيحة: ${correct}`;
-      document.getElementById('stat-wrong').textContent = `✕ خاطئة: ${wrong}`;
+      document.getElementById('stat-correct').textContent = `✓ صحيحة: ${correctCount}`;
+      document.getElementById('stat-wrong').textContent = `✕ خاطئة: ${wrongCount}`;
       document.getElementById('final-student-display').textContent = `👤 الطالب/ة: ${studentName} — ${activeQuiz.title}`;
 
       let grade = 'تحتاج لمراجعة بسيطة 💪';
       let sub = 'راجع الإجابات بالأسفل وأعد المحاولة للوصول للدرجة الكاملة.';
-      if (percent >= 90) { grade = 'ممتاز! 🎉'; sub = 'أداء رائع ومميز جداً، استمر بهذا التفوق!'; }
-      else if (percent >= 75) { grade = 'جيد جداً! 👏'; sub = 'نتيجة ممتازة، خطوة بسيطة وتصل للدرجة الكاملة.'; }
-      else if (percent >= 60) { grade = 'جيد 👍'; sub = 'مستوى جيد، راجع الأسئلة الخاطئة لتثبيت المعلومة.'; }
+      if (percentage >= 90) { grade = 'ممتاز! 🎉'; sub = 'أداء رائع ومميز جداً، استمر بهذا التفوق!'; }
+      else if (percentage >= 75) { grade = 'جيد جداً! 👏'; sub = 'نتيجة ممتازة، خطوة بسيطة وتصل للدرجة الكاملة.'; }
+      else if (percentage >= 60) { grade = 'جيد 👍'; sub = 'مستوى جيد، راجع الأسئلة الخاطئة لتثبيت المعلومة.'; }
 
       document.getElementById('final-grade').textContent = grade;
       document.getElementById('final-subtitle').textContent = sub;
@@ -874,18 +884,18 @@
 
       if (earnedCert) {
         banner.className = 'rounded-2xl p-4 text-center font-bold mb-6 shadow-sm bg-amber-50 border-2 border-amber-400 text-amber-900';
-        banner.textContent = `🎉 مبروك! لقد استحققت شهادة التقدير بحصولك على ${correct} من ${total}!`;
+        banner.textContent = `🎉 مبروك! لقد استحققت شهادة التقدير بحصولك على ${correctCount} من ${totalQuestions} (${percentage}%)!`;
         certBtn.classList.remove('hidden');
 
         const dateStr = new Date().toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
         document.getElementById('cert-student-name').textContent = studentName;
-        document.getElementById('cert-details').textContent = `وذلك لاجتياز اختبار (${activeQuiz.title}) بدرجة ${correct} من ${total} في زمن ${timeStr}`;
+        document.getElementById('cert-details').textContent = `وذلك لاجتياز اختبار (${activeQuiz.title}) بدرجة ${correctCount} / ${totalQuestions} (${percentage}%) في زمن ${timeStr}`;
         document.getElementById('cert-date').textContent = dateStr;
         certWrap.classList.remove('hidden');
       } else {
-        const needed = minCertScore - correct;
+        const needed = minCertScore - correctCount;
         banner.className = 'rounded-2xl p-4 text-center font-bold mb-6 shadow-sm bg-white border border-slate-200 text-slate-600';
-        banner.textContent = `تبقى لك ${needed} ${needed === 1 ? 'درجة' : 'درجات'} فقط للحصول على شهادة التقدير (المطلوب: ${minCertScore} من ${total}).`;
+        banner.textContent = `تبقى لك ${needed} ${needed === 1 ? 'درجة' : 'درجات'} فقط للحصول على شهادة التقدير (المطلوب: ${minCertScore} من ${totalQuestions}).`;
         certBtn.classList.add('hidden');
         certWrap.classList.add('hidden');
       }
